@@ -8,19 +8,19 @@ const steps = [
     icon: MessageCircle,
     number: "01",
     title: "카톡/전화로 예약",
-    description: "카톡 또는 전화로 간편 예약. 원하는 날짜·시간 조율 가능.",
+    description: "아파트명과 창문 사진을 보내주시면 금액과 가능한 날짜를 안내해 드립니다.",
   },
   {
     icon: ClipboardCheck,
     number: "02",
-    title: "전문가 방문 시공",
-    description: "윈봇 + 수작업 동행, 안전 장비 착용 후 꼼꼼하게 작업합니다.",
+    title: "예약한 날짜에 방문",
+    description: "창문로봇과 전용 장비로 청소하고, 손이 필요한 부분은 직접 마무리합니다.",
   },
   {
     icon: Sparkles,
     number: "03",
     title: "함께 확인 · 마무리",
-    description: "작업 완료 후 함께 점검. 불만족 시 당일 재시공.",
+    description: "작업이 끝나면 청소 상태를 함께 확인하고 부족한 부분은 바로 보완합니다.",
   },
 ]
 
@@ -47,8 +47,8 @@ export function StepsSection() {
         <div className="text-center mb-14 md:mb-20">
           <span className="section-label">Process</span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-white leading-tight text-balance">
-            <span className="text-primary">{"단 3단계"}</span>
-            {"면 끝."}
+            <span className="text-primary">{"예약부터 마무리까지"}</span>
+            {" 이렇게 진행합니다"}
           </h2>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-7 lg:gap-10">

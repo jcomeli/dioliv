@@ -10,6 +10,15 @@ const PHONE_NUMBER = "tel:010-2643-1922"
 const DRONE_PAGE = "/drone"
 const COMPLEX_PAGE = "/complex"
 
+const NAV_LINKS = [
+  { href: COMPLEX_PAGE, label: "단지 제휴", highlight: true, emphasis: false },
+  { href: DRONE_PAGE, label: "드론 외벽청소", highlight: true, emphasis: true },
+  { href: "#results", label: "작업 전후", highlight: false, emphasis: false },
+  { href: "#estimate", label: "간편견적", highlight: false, emphasis: false },
+  { href: "#pricing", label: "가격", highlight: false, emphasis: false },
+  { href: "#reviews", label: "후기", highlight: false, emphasis: false },
+] as const
+
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
@@ -40,21 +49,19 @@ export function Navbar() {
           />
         </a>
 
-        <div className="hidden md:flex items-center gap-7 shrink-0">
-          {[
-            { href: COMPLEX_PAGE, label: "단지 제휴", external: false, highlight: true },
-            { href: DRONE_PAGE, label: "드론 외벽청소 문의", external: true, highlight: true },
-            { href: "#results", label: "작업 전후" },
-            { href: "#estimate", label: "간편견적" },
-            { href: "#pricing", label: "가격" },
-            { href: "#reviews", label: "후기" },
-          ].map((link) => (
+        <div className="hidden md:flex items-center gap-5 lg:gap-6 shrink-0">
+          {NAV_LINKS.map((link) => (
             <a
               key={link.label}
               href={link.href}
-              {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className={`text-sm font-bold hover:text-primary transition-colors duration-300 ${
-                link.highlight ? "text-primary" : scrolled ? "text-foreground" : "text-white"
+              className={`text-sm font-bold transition-colors duration-300 ${
+                link.emphasis
+                  ? "rounded-full border border-primary/35 bg-primary/10 px-3.5 py-2 text-primary hover:bg-primary/20"
+                  : link.highlight
+                    ? "text-primary hover:text-primary/75"
+                    : scrolled
+                      ? "text-foreground hover:text-primary"
+                      : "text-white hover:text-primary"
               }`}
             >
               {link.label}
@@ -100,20 +107,18 @@ export function Navbar() {
       {isOpen && (
         <div className="md:hidden border-t border-border bg-background/98 backdrop-blur-xl max-h-[85vh] overflow-y-auto">
           <div className="flex flex-col px-4 py-4 gap-0.5">
-            {[
-              { href: COMPLEX_PAGE, label: "단지 제휴", external: false, highlight: true },
-              { href: DRONE_PAGE, label: "드론 외벽청소 문의", external: true, highlight: true },
-              { href: "#results", label: "작업 전후" },
-              { href: "#estimate", label: "간편견적" },
-              { href: "#pricing", label: "가격" },
-              { href: "#reviews", label: "후기" },
-            ].map((link) => (
+            {NAV_LINKS.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
-                {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 onClick={() => setIsOpen(false)}
-                className={`text-sm font-semibold hover:opacity-80 active:bg-muted/50 py-3.5 px-1 rounded-lg transition-colors -mx-1 ${link.highlight ? "text-primary" : "text-foreground"}`}
+                className={`text-sm font-semibold hover:opacity-80 py-3.5 px-3 rounded-xl transition-colors ${
+                  link.emphasis
+                    ? "mb-1 border border-primary/25 bg-primary/10 text-primary"
+                    : link.highlight
+                      ? "text-primary active:bg-primary/5"
+                      : "text-foreground active:bg-muted/50"
+                }`}
               >
                 {link.label}
               </a>

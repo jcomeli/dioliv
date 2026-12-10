@@ -76,11 +76,11 @@ export function PricingSection() {
         <div className="text-center mb-14 md:mb-20">
           <span className="section-label">Pricing</span>
           <h2 className="text-3xl md:text-4xl lg:text-5xl font-extrabold text-foreground leading-tight text-balance">
-            {"작업 전에 확인하는 투명한 "}
-            <span className="text-primary">{"가격"}</span>
+            {"맡기기 전에 "}
+            <span className="text-primary">{"가격부터 확인하세요"}</span>
           </h2>
           <p className="mt-4 text-muted-foreground text-base md:text-lg leading-loose max-w-xl mx-auto">
-            {"기본 작업 범위와 옵션 가격을 먼저 확인하고 신청하세요."}
+            {"자주 맡기시는 창 유형을 기준으로 시작 가격과 작업 범위를 정리했습니다."}
           </p>
         </div>
 
@@ -181,10 +181,10 @@ export function PricingSection() {
               </div>
               <div>
                 <h3 className="text-lg md:text-xl font-extrabold text-foreground">
-                  {"단지 공동구매 환영"}
+                  {"같은 단지에서 함께 신청하실 수 있습니다"}
                 </h3>
                 <p className="text-sm text-muted-foreground leading-loose mt-1">
-                  {"같은 단지 이웃과 함께 신청하면 추가 할인 적용"}
+                  {"참여 세대 수를 확인한 뒤 공동구매 가격을 안내해 드립니다."}
                 </p>
               </div>
             </div>
@@ -214,10 +214,10 @@ export function PricingSection() {
 
         <div className="mt-6 rounded-2xl border-2 border-dashed border-primary/30 bg-primary/5 p-6 md:p-8 text-center">
           <p className="text-lg font-bold text-foreground mb-2">
-            {"가격이 부담이라면? 창문로봇청소기 대여로 셋업도 가능!"}
+            {"직접 청소해 보시려면 창문로봇을 대여하실 수 있습니다"}
           </p>
           <p className="text-sm text-muted-foreground leading-loose mb-4">
-            {"에코백스 윈봇 대여 서비스 → 스마트스토어에서 확인하세요"}
+            {"대여 가능한 모델과 일정은 스마트스토어에서 확인해 주세요."}
           </p>
           <Button
             asChild
