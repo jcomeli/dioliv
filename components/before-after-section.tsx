@@ -45,8 +45,8 @@ export function BeforeAfterSection() {
       <div className="mx-auto max-w-7xl">
         <div className="mx-auto max-w-3xl text-center">
           <span className="section-label">BEFORE &amp; AFTER</span>
-          <h2 className="mt-2 text-4xl font-black tracking-[-0.045em] text-foreground sm:text-5xl md:text-6xl">말보다 먼저,<br className="sm:hidden" /> 결과를 보여드립니다</h2>
-          <p className="mt-5 text-base leading-7 text-muted-foreground sm:text-lg">같은 현장에서 촬영한 실제 작업 전·후 사진입니다. 가운데 손잡이를 좌우로 움직여 유리의 선명도 차이를 확인해 보세요.</p>
+          <h2 className="mt-2 text-4xl font-black tracking-[-0.045em] text-foreground sm:text-5xl md:text-6xl">청소 전후를<br className="sm:hidden" /> 사진으로 확인해 보세요</h2>
+          <p className="mt-5 text-base leading-7 text-muted-foreground sm:text-lg">모두 실제 작업 현장에서 찍은 사진입니다. 가운데 손잡이를 좌우로 움직이면 청소 전후의 차이를 직접 비교할 수 있습니다.</p>
         </div>
         <div className="mt-12 grid gap-5 lg:grid-cols-2">{cases.map((item, index) => <BeforeAfterCard key={item.name} item={item} featured={index === 0} />)}</div>
         <p className="mt-5 text-center text-xs text-muted-foreground">촬영 시점의 날씨와 채광에 따라 사진의 색감은 다를 수 있습니다.</p>

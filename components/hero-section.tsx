@@ -43,10 +43,10 @@ export function HeroSection() {
             <span className="text-primary">{"창문·외창·유리 전문청소"}</span>
           </h1>
           <p className="mt-6 sm:mt-8 text-base sm:text-lg md:text-xl text-white/88 leading-8 max-w-2xl">
-            {"동탄 아파트 창문청소·외창청소·유리창청소, 거실창 8만원부터."}
+            {"동탄 아파트 창문·외창·유리청소, 거실창은 8만원부터 시작합니다."}
             <br className="sm:block" />
             <span className="text-white/95">
-              {"아파트명과 창문 전체 사진을 보내주시면 작업 전 견적부터 안내합니다."}
+              {"아파트명과 창문 전체 사진을 보내주시면 작업 전에 금액을 알려드립니다."}
             </span>
           </p>
           <p className="mt-3 text-sm text-white/60">

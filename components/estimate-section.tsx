@@ -126,7 +126,7 @@ export function EstimateSection() {
             <span className="block sm:inline">{" 계산기"}</span>
           </h2>
           <p className="mt-5 text-white/65 text-base md:text-lg max-w-md mx-auto">
-            {"항목과 수량을 선택하면 예상 견적 범위를 바로 확인할 수 있습니다."}
+            {"창 종류와 개수를 선택하면 예상 금액을 바로 확인할 수 있습니다."}
           </p>
         </div>
 

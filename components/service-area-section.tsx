@@ -16,7 +16,7 @@ export function ServiceAreaSection() {
               동탄에서 가까운<br />경기남부까지 방문합니다
             </h2>
             <p className="mt-5 max-w-md text-base leading-7 text-white/70">
-              동탄을 중심으로 이동 시간 약 1시간 안팎의 지역을 방문합니다. 정확한 가능 여부는 주소와 희망 일정을 확인한 뒤 안내해 드립니다.
+              동탄을 중심으로 이동 시간 약 1시간 안팎의 지역을 방문합니다. 주소와 희망 날짜를 보내주시면 방문 가능한지 확인해 드립니다.
             </p>
             <Button asChild className="mt-7 rounded-full bg-[#FEE500] px-6 py-6 font-extrabold text-[#191919] hover:bg-[#FEE500]/90">
               <a href={KAKAO_CHANNEL} target="_blank" rel="noopener noreferrer">
@@ -38,7 +38,7 @@ export function ServiceAreaSection() {
           </div>
           <div className="mt-6 flex items-start gap-3 rounded-2xl border border-border bg-card p-4 text-sm leading-6 text-muted-foreground">
             <Navigation className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-            교통 상황과 작업 일정에 따라 방문 범위가 달라질 수 있습니다. 경기남부 인근 지역도 사진 견적 시 함께 확인해 드립니다.
+            교통 상황과 예약 일정에 따라 방문 범위가 달라질 수 있습니다. 표에 없는 경기남부 지역도 주소를 보내주시면 확인해 드립니다.
           </div>
         </div>
       </div>

@@ -16,17 +16,16 @@ export function FinalCtaSection() {
       <div className="absolute left-1/2 top-1/2 h-80 w-80 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/25 blur-[110px]" />
 
       <div className="relative z-10 mx-auto max-w-3xl px-4 sm:px-5 lg:px-10 text-center">
-        <span className="section-label block mb-5">Book Now</span>
+        <span className="section-label block mb-5">CONTACT</span>
 
         <h2 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-[-0.045em] text-white leading-tight text-balance">
-          {"인기 시간대는"}
+          {"원하시는 날짜가 있다면"}
           <br />
-          <span className="text-primary">{"빠르게 마감"}</span>
-          {"됩니다"}
+          <span className="text-primary">{"미리 문의해 주세요"}</span>
         </h2>
 
         <p className="mt-5 text-white/70 text-sm md:text-base max-w-md mx-auto leading-loose">
-          {"아파트 단지 공동구매 환영 / 상가 별도 문의 / 로봇 대여 가능"}
+          {"사진을 보내주시면 작업 가능 여부와 예상 금액부터 확인해 드립니다."}
         </p>
 
         <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -37,7 +36,7 @@ export function FinalCtaSection() {
           >
             <a href={KAKAO_CHANNEL} target="_blank" rel="noopener noreferrer">
               <MessageCircle className="mr-2 h-5 w-5" />
-              {"카톡 무료 견적 · 부담 없이 문의"}
+              {"카톡으로 사진견적 받기"}
               <ArrowRight className="ml-2 h-5 w-5" />
             </a>
           </Button>

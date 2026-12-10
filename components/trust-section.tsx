@@ -15,17 +15,17 @@ const trustItems = [
   {
     icon: Shield,
     title: "배상책임보험 가입",
-    description: "만일의 사고에 대비, 배상책임보험 가입 완료.",
+    description: "작업 중 생길 수 있는 사고에 대비해 배상책임보험에 가입했습니다.",
   },
   {
     icon: Thermometer,
     title: "영하 0도 이하 작업 불가",
-    description: "결빙 위험으로 영하 0도 이하에서는 작업하지 않습니다. 악천후 시 일정 조율.",
+    description: "물이 얼 수 있는 영하 날씨에는 작업하지 않으며, 기상 상황이 좋지 않으면 일정을 다시 잡습니다.",
   },
   {
     icon: Leaf,
     title: "친환경 세정제 + 검증 장비",
-    description: "국내 유통 친환경 세정제 키엘 글라스킹과 Unger, 유리제로 등 검증된 전문 장비만 사용.",
+    description: "국내에서 유통되는 유리 전용 세정제와 Unger, 유리제로 등 전문 장비를 사용합니다.",
   },
 ]
 
