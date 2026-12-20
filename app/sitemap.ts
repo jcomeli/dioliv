@@ -7,7 +7,7 @@ import { SITE_URL } from "@/lib/site-config"
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   // SEO 설정과 전역 구조화 데이터가 마지막으로 실제 수정된 날짜입니다.
-  const lastModified = new Date("2026-09-18T00:00:00+09:00")
+  const lastModified = new Date("2026-12-20T00:00:00+09:00")
 
   return [
     {

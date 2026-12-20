@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next"
 import Script from "next/script"
-import { Noto_Sans_KR } from "next/font/google"
+import { Noto_Sans_KR, Noto_Serif_KR, Cormorant_Garamond } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import {
   SITE_URL,
@@ -16,6 +16,21 @@ const notoSansKR = Noto_Sans_KR({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
   variable: "--font-sans",
+})
+
+const notoSerifKR = Noto_Serif_KR({
+  subsets: ["latin"],
+  weight: ["300", "500", "700"],
+  variable: "--font-serif",
+  display: "swap",
+})
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
+  variable: "--font-latin",
+  display: "swap",
 })
 
 export const metadata: Metadata = {
@@ -38,10 +53,10 @@ export const metadata: Metadata = {
     description: SITE_DESCRIPTION,
     images: [
       {
-        url: "/images/hero-window-before-after.png",
-        width: 731,
-        height: 732,
-        alt: "창문 청소 전후 비교 – DIO 리빙앤디자인",
+        url: "/images/cases/sk-after.jpg",
+        width: 2000,
+        height: 1268,
+        alt: "DIO 창문청소 후 선명해진 아파트 거실 전망",
       },
     ],
   },
@@ -67,7 +82,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#3b82f6',
+  themeColor: '#0d0e10',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -80,7 +95,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ko">
-      <body className={`${notoSansKR.variable} font-sans antialiased`}>
+      <head>
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+        />
+      </head>
+      <body className={`${notoSansKR.variable} ${notoSerifKR.variable} ${cormorant.variable} font-sans antialiased`}>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-H37BYR3TT4"
           strategy="afterInteractive"
