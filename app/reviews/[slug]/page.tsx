@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import Image from "next/image"
+import { reviewImageSizes } from "@/lib/review-image-sizes"
 import "../../dio.css"
 import { DioNav } from "@/components/dio-nav"
 import { DioReveal } from "@/components/dio-reveal"
@@ -88,11 +89,11 @@ export default async function WorkLogPage({ params }: Props) {
 
         <div className="d-pad d-art-pad">
           <div className="d-wrap d-art">
-            {w.kind === "review" && (
+            {w.kind === "review" && (w.complex || w.area) && (
               <dl className="d-facts">
                 {w.complex && <div><dt>현장</dt><dd>{w.complex}</dd></div>}
-                <div><dt>지역</dt><dd>{w.area}</dd></div>
-                <div><dt>작업 범위</dt><dd>{w.scope}</dd></div>
+                {w.area && <div><dt>지역</dt><dd>{w.area}</dd></div>}
+                {w.scope && <div><dt>작업 범위</dt><dd>{w.scope}</dd></div>}
                 {w.time && <div><dt>소요 시간</dt><dd>{w.time}</dd></div>}
               </dl>
             )}
@@ -100,7 +101,7 @@ export default async function WorkLogPage({ params }: Props) {
               <div className={`d-gallery${w.images.length > 1 ? " d-gallery-2" : ""}`}>
                 {w.images.map((src, i) => (
                   <figure key={src}>
-                    <Image src={src} alt={`${w.complex || w.title} 창문청소 작업 전후 ${i + 1}`} width={1254} height={1254} sizes="(max-width: 820px) 100vw, 760px" priority={i === 0} />
+                    <Image src={src} alt={`${w.complex || w.title} 창문청소 작업 전후 ${i + 1}`} width={reviewImageSizes[src]?.[0] ?? 1080} height={reviewImageSizes[src]?.[1] ?? 1080} sizes="(max-width: 820px) 100vw, 760px" priority={i === 0} />
                   </figure>
                 ))}
               </div>
@@ -127,7 +128,7 @@ export default async function WorkLogPage({ params }: Props) {
             {others.map((o) => (
               <a key={o.slug} href={`/reviews/${o.slug}`} className="d-log">
                 <div className="d-log-img"><Image src={workLogCover(o)} alt={`${o.title} 작업 전후`} fill sizes="(max-width: 640px) 100vw, 33vw" /></div>
-                <div className="d-log-body"><div className="d-log-meta">{fmt(o.date)} · {o.area}</div><h3>{o.title}</h3></div>
+                <div className="d-log-body"><div className="d-log-meta">{fmt(o.date)}{o.area ? ` · ${o.area}` : ""}</div><h3>{o.title}</h3></div>
               </a>
             ))}
           </div>
