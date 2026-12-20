@@ -26,9 +26,9 @@ export function JsonLd() {
         },
         priceRange: "₩₩",
         logo: `${SITE_URL}/images/logo.png`,
-        image: `${SITE_URL}/images/hero-window-before-after.png`,
-        areaServed: ["동탄", "화성", "수원", "오산", "용인"],
-        sameAs: [BUSINESS.naverPlace, BUSINESS.kakaoChannel, BUSINESS.smartStore],
+        image: `${SITE_URL}/images/cases/sk-after.jpg`,
+        areaServed: ["동탄", "화성", "수원", "오산", "용인", "평택"],
+        sameAs: [BUSINESS.naverPlace, BUSINESS.kakaoChannel, BUSINESS.smartStore, "https://blog.naver.com/dioliv"],
       },
       {
         "@type": "Service",

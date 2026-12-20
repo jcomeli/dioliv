@@ -9,13 +9,13 @@ export const metadata: Metadata = {
     title: `드론 외벽청소·고층 유리창청소 | ${SITE_NAME}`,
     description: "현장 진단부터 안전 계획, 구간별 세척과 검수까지 진행하는 드론 외벽청소 서비스입니다.",
     url: "/drone",
-    images: [{ url: "/images/drone-hero.png", alt: "드론 외벽청소 현장" }],
+    images: [{ url: "/images/drone-jtc10.jpg", alt: "드론 외벽청소 현장" }],
   },
   twitter: {
     card: "summary_large_image",
     title: `드론 외벽청소·고층 유리창청소 | ${SITE_NAME}`,
     description: "현장 진단부터 안전 계획, 구간별 세척과 검수까지 진행하는 드론 외벽청소 서비스입니다.",
-    images: ["/images/drone-hero.png"],
+    images: ["/images/drone-jtc10.jpg"],
   },
 }
 
