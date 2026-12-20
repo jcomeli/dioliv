@@ -42,7 +42,7 @@ export default function ReviewsPage() {
                   <span className="d-log-kind">{w.kind === "guide" ? "견적 안내" : "작업 후기"}</span>
                 </div>
                 <div className="d-log-body">
-                  <div className="d-log-meta">{fmt(w.date)} · {w.area}</div>
+                  <div className="d-log-meta">{fmt(w.date)}{w.area ? ` · ${w.area}` : ""}</div>
                   <h2>{w.title}</h2>
                   <p>{workLogSummary(w)}</p>
                   <span className="d-more">자세히 보기 →</span>
