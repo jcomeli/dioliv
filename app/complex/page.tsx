@@ -12,7 +12,7 @@ const KAKAO = "https://pf.kakao.com/_lfCjn/chat"
 const benefits = [
   { icon: Users, value: "10세대부터", title: "참여 세대별 할인", text: "참여가 늘수록 세대별 비용을 낮춰 공동구매 혜택이 분명해집니다." },
   { icon: Building2, value: "한 번에", title: "공지와 일정 운영", text: "신청 안내부터 세대별 방문 일정까지 단지 상황에 맞춰 정리합니다." },
-  { icon: ShieldCheck, value: "안전하게", title: "전문 작업자 진행", text: "산업안전기사 자격 보유 작업자가 현장 기준과 작업 품질을 관리합니다." },
+  { icon: ShieldCheck, value: "안전하게", title: "전문 작업자 진행", text: "산업안전기사·산업위생관리기사 자격 보유 작업자가 현장 기준과 작업 품질을 관리합니다." },
 ]
 const steps = [
   ["01", "단지 정보 전달", "단지명, 예상 참여 세대, 희망 시기를 알려주세요."],
@@ -56,7 +56,7 @@ export default function ComplexPage() {
               <Button asChild size="lg" className="h-14 rounded-full bg-[#FEE500] px-7 font-extrabold text-[#191919] hover:bg-[#FEE500]/90"><a href={KAKAO} target="_blank" rel="noopener noreferrer"><MessageCircle className="mr-2 h-5 w-5" />단지 제휴 상담하기<ArrowRight className="ml-2 h-5 w-5" /></a></Button>
               <Button asChild size="lg" variant="outline" className="h-14 rounded-full border-white/20 bg-white/8 px-7 font-bold text-white hover:bg-white/15 hover:text-white"><a href="tel:010-2643-1922"><Phone className="mr-2 h-5 w-5" />010-2643-1922</a></Button>
             </div>
-            <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-white/70">{["10세대부터 할인", "공지 자료 제공", "산업안전기사 자격 보유"].map((v) => <span key={v} className="inline-flex items-center gap-2"><BadgeCheck className="h-4 w-4 text-primary" />{v}</span>)}</div>
+            <div className="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-white/70">{["10세대부터 할인", "공지 자료 제공", "산업안전기사·산업위생관리기사 보유"].map((v) => <span key={v} className="inline-flex items-center gap-2"><BadgeCheck className="h-4 w-4 text-primary" />{v}</span>)}</div>
           </div>
         </div>
       </section>
