@@ -94,7 +94,7 @@ export default function Home() {
               <span className="d-more">단지 제휴 보기 →</span>
             </a>
             <a href="/drone" className="d-card d-rv">
-              <Image src="/images/drone-hero.png" alt="" fill sizes="(max-width: 640px) 100vw, 33vw" />
+              <Image src="/images/drone-jtc10.jpg" alt="" fill sizes="(max-width: 640px) 100vw, 33vw" style={{ objectPosition: "22% center" }} />
               <span className="d-no">03</span>
               <h3>드론 외벽청소</h3>
               <p>주상복합·오피스 고층 외벽과 유리. 현장 진단 후 안전 계획이 갖춰진 구간만 진행합니다.</p>

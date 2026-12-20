@@ -240,6 +240,9 @@ html:has(.dio){scroll-behavior:smooth}
 .dio.is-js .d-rv{opacity:0;transform:translateY(36px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
 .dio.is-js .d-rv.on{opacity:1;transform:none}
 
+/* 드론 사진: 드론이 오른쪽에 오도록 좌우 반전(파일은 원본 그대로) */
+.dio .d-hero-flip{position:absolute;inset:0;transform:scaleX(-1)}
+.dio .d-hero-flip .d-hero-img{object-position:18% center}
 /* active nav */
 .dio .d-menu a.is-active{color:var(--ink);font-weight:600}
 .dio .d-menu a.is-active::after{transform:scaleX(1)}
