@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next"
 import { SITE_URL } from "@/lib/site-config"
+import { workLogs } from "@/lib/work-logs"
 
 /**
  * 사이트맵 (구글·네이버 검색엔진 제출용)
@@ -28,5 +29,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.6,
     },
+    {
+      url: `${SITE_URL}/academy`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    },
+    {
+      url: `${SITE_URL}/reviews`,
+      lastModified: new Date(workLogs[0].date + "T00:00:00+09:00"),
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+    },
+    ...workLogs.map((w) => ({
+      url: `${SITE_URL}/reviews/${w.slug}`,
+      lastModified: new Date(w.date + "T00:00:00+09:00"),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+    })),
   ]
 }

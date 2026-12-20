@@ -186,6 +186,7 @@ export default function Home() {
             <div className="d-rv-src">
               <a className="d-chip" href={NAVER_PLACE} target="_blank" rel="noopener noreferrer">네이버 플레이스 ↗</a>
               <a className="d-chip" href={DAANGN} target="_blank" rel="noopener noreferrer">당근마켓 후기 ↗</a>
+              <a className="d-chip d-chip-ink" href="/reviews">현장 작업 후기 보기 →</a>
             </div>
           </div>
           <div className="d-rvs">
