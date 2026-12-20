@@ -40,7 +40,7 @@ export default function DronePage() {
       <DioNav />
 
       <section className="d-hero d-hero-sub">
-        <Image className="d-hero-img" src="/images/drone-hero.png" alt="드론을 활용한 고층 건물 외벽 유리 세척" fill priority sizes="100vw" />
+        <div className="d-hero-flip"><Image className="d-hero-img" src="/images/drone-jtc10.jpg" alt="JTC10 드론이 건물 외벽에 세정제를 분사하는 모습" fill priority sizes="100vw" /></div>
         <div className="d-hero-shade" />
         <div className="d-hero-c">
           <div className="d-wrap">
