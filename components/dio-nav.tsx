@@ -30,9 +30,8 @@ export function DioNav() {
   return (
     <header className={`d-nav${hidden && !open ? " is-hidden" : ""}`}>
       <div className="d-wrap d-nav-in">
-        <a href="/" className="d-logo" aria-label="DIO Living & Design 홈">
-          <b>DIO</b>
-          <span>Living &amp; Design</span>
+        <a href="/" className="d-logo" aria-label="DIO 리빙앤디자인 홈">
+          <img className="d-logo-img" src="/images/logo-mark.png" alt="DIO 리빙앤디자인" width={274} height={174} />
         </a>
         <nav className="d-menu" aria-label="주요 메뉴">
           {links.map((l) => (

@@ -9,6 +9,7 @@ export function DioBeforeAfter() {
   const [x, setX] = useState(50)
   const box = useRef<HTMLDivElement>(null)
   const drag = useRef(false)
+  const stopped = useRef(false) // 사용자가 조작하면 안내 애니메이션을 멈춥니다
   const c = cases[idx]
 
   const setFromClient = (clientX: number) => {
@@ -29,7 +30,7 @@ export function DioBeforeAfter() {
         const t0 = performance.now()
         const tick = (t: number) => {
           const p = Math.min((t - t0) / 1800, 1)
-          if (drag.current) return
+          if (drag.current || stopped.current) return
           setX(50 + Math.sin(p * Math.PI * 2) * 22 * (1 - p))
           if (p < 1) requestAnimationFrame(tick)
         }
@@ -42,13 +43,9 @@ export function DioBeforeAfter() {
   }, [])
 
   const choose = (i: number) => {
-    const swap = () => {
-      setIdx(i)
-      setX(50)
-    }
-    const d = document as Document & { startViewTransition?: (cb: () => void) => void }
-    if (d.startViewTransition) d.startViewTransition(swap)
-    else swap()
+    stopped.current = true
+    setIdx(i)
+    setX(50)
   }
 
   return (
@@ -66,14 +63,15 @@ export function DioBeforeAfter() {
         style={{ ["--x" as string]: `${x}%` }}
         onPointerDown={(e) => {
           drag.current = true
+          stopped.current = true
           ;(e.currentTarget as HTMLDivElement).setPointerCapture(e.pointerId)
           setFromClient(e.clientX)
         }}
         onPointerMove={(e) => drag.current && setFromClient(e.clientX)}
         onPointerUp={() => (drag.current = false)}
       >
-        <Image className="d-ba-after" src={c.after} alt={`${c.name} 창문 청소 후`} fill sizes="(max-width: 1280px) 100vw, 1240px" />
-        <Image className="d-ba-before" src={c.before} alt={`${c.name} 창문 청소 전`} fill sizes="(max-width: 1280px) 100vw, 1240px" />
+        <Image key={`a-${c.key}`} className="d-ba-after" src={c.after} alt={`${c.name} 창문 청소 후`} fill sizes="(max-width: 1280px) 100vw, 1240px" />
+        <Image key={`b-${c.key}`} className="d-ba-before" src={c.before} alt={`${c.name} 창문 청소 전`} fill sizes="(max-width: 1280px) 100vw, 1240px" />
         <span className="d-ba-lbl l">Before</span>
         <span className="d-ba-lbl r">After</span>
         <div className="d-ba-bar" />
