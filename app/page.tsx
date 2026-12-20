@@ -254,7 +254,7 @@ export default function Home() {
       <footer className="d-footer">
         <div className="d-wrap">
           <div className="d-ft">
-            <a className="d-logo" href="/"><b>DIO</b><span>Living &amp; Design</span></a>
+            <a className="d-logo d-logo-chip" href="/" aria-label="DIO 리빙앤디자인 홈"><img className="d-logo-img" src="/images/logo-mark.png" alt="DIO 리빙앤디자인" width={274} height={174} /></a>
             <nav aria-label="외부 채널">
               <a href={NAVER_BLOG} target="_blank" rel="noopener noreferrer">네이버 블로그</a>
               <a href={NAVER_PLACE} target="_blank" rel="noopener noreferrer">네이버 플레이스</a>
