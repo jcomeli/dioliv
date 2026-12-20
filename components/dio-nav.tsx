@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { usePathname } from "next/navigation"
 import { KAKAO_CHANNEL } from "@/lib/dio-content"
 
 const links = [
@@ -16,6 +17,7 @@ export function DioNav() {
   const [hidden, setHidden] = useState(false)
   const [open, setOpen] = useState(false)
   const last = useRef(0)
+  const pathname = usePathname()
 
   useEffect(() => {
     const onScroll = () => {
@@ -35,7 +37,7 @@ export function DioNav() {
         </a>
         <nav className="d-menu" aria-label="주요 메뉴">
           {links.map((l) => (
-            <a key={l.href} href={l.href}>{l.label}</a>
+            <a key={l.href} href={l.href} className={pathname === l.href ? "is-active" : undefined} aria-current={pathname === l.href ? "page" : undefined}>{l.label}</a>
           ))}
         </nav>
         <a href={KAKAO_CHANNEL} target="_blank" rel="noopener noreferrer" className="d-btn d-btn-gold d-nav-cta">

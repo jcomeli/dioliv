@@ -1,0 +1,27 @@
+import { NAVER_BLOG, NAVER_PLACE, SMARTSTORE, DAANGN, PHONE } from "@/lib/dio-content"
+
+/** 메인·단지 제휴·드론 페이지 공통 푸터 */
+export function DioFooter() {
+  return (
+    <footer className="d-footer">
+      <div className="d-wrap">
+        <div className="d-ft">
+          <a className="d-logo d-logo-chip" href="/" aria-label="DIO 리빙앤디자인 홈">
+            <img className="d-logo-img" src="/images/logo-mark.png" alt="DIO 리빙앤디자인" width={274} height={174} />
+          </a>
+          <nav aria-label="외부 채널">
+            <a href={NAVER_BLOG} target="_blank" rel="noopener noreferrer">네이버 블로그</a>
+            <a href={NAVER_PLACE} target="_blank" rel="noopener noreferrer">네이버 플레이스</a>
+            <a href={SMARTSTORE} target="_blank" rel="noopener noreferrer">스마트스토어</a>
+            <a href={DAANGN} target="_blank" rel="noopener noreferrer">당근마켓</a>
+          </nav>
+        </div>
+        <p className="d-legal">
+          디아이오리빙앤디자인 (DIO Living &amp; Design) · 대표 전주형 · 사업자등록번호 787-19-02131<br />
+          경기 화성시 동탄구 동탄대로6길 13 B102-2-03호 · {PHONE}<br />
+          DIO Living &amp; Design은 에코백스 제조사·공식 판매사와 무관한 독립 서비스입니다. © 2026
+        </p>
+      </div>
+    </footer>
+  )
+}
