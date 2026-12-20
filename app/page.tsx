@@ -43,7 +43,7 @@ export default function Home() {
             <div className="d-hero-meta">
               <div><b>8만원~</b><span>거실창 시작 가격</span></div>
               <div><b>2~3시간</b><span>한 집 작업 시간</span></div>
-              <div><b>산업안전기사</b><span>자격 보유</span></div>
+              <div><b>국가기술자격 2종</b><span>산업안전기사 · 산업위생관리기사</span></div>
               <div><b>배상책임보험</b><span>가입 완료</span></div>
             </div>
           </div>

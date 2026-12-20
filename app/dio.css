@@ -255,8 +255,10 @@ html:has(.dio){scroll-behavior:smooth}
   .dio .d-hero{min-height:680px}
   .dio .d-hero-shade{background:linear-gradient(0deg,rgba(8,9,11,.92) 15%,rgba(8,9,11,.25) 70%)}
   .dio .d-ctas .d-btn{flex:1;justify-content:center}
-  .dio .d-hero-meta{grid-template-columns:1fr 1fr;gap:16px 0;width:100%;margin-top:40px}
-  .dio .d-hero-meta div{border:0;margin:0;padding:0}
+  .dio .d-hero-meta{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 16px;width:100%;margin-top:40px}
+  .dio .d-hero-meta div{border:0;margin:0;padding:0;min-width:0}
+  .dio .d-hero-meta b{font-size:18px}
+  .dio .d-hero-meta span{font-size:12px;display:block;line-height:1.5}
   .dio .d-hint{display:none}
   .dio .d-ba{aspect-ratio:4/5}
   .dio .d-ba-tabs{display:flex;width:100%}.dio .d-ba-tabs button{flex:1;padding:10px 6px;font-size:13px}
