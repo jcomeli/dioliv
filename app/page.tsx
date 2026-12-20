@@ -6,8 +6,9 @@ import { DioBeforeAfter } from "@/components/dio-before-after"
 import { DioEstimate } from "@/components/dio-estimate"
 import { DioBooking } from "@/components/dio-booking"
 import { DioReveal } from "@/components/dio-reveal"
+import { DioFooter } from "@/components/dio-footer"
 import {
-  KAKAO_CHANNEL, PHONE, NAVER_PLACE, NAVER_BLOG, SMARTSTORE, DAANGN,
+  KAKAO_CHANNEL, PHONE, NAVER_PLACE, SMARTSTORE, DAANGN,
   servedComplexes, plans, steps, trust, reviews, areas, faqs,
 } from "@/lib/dio-content"
 import { SITE_URL } from "@/lib/site-config"
@@ -251,24 +252,7 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="d-footer">
-        <div className="d-wrap">
-          <div className="d-ft">
-            <a className="d-logo d-logo-chip" href="/" aria-label="DIO 리빙앤디자인 홈"><img className="d-logo-img" src="/images/logo-mark.png" alt="DIO 리빙앤디자인" width={274} height={174} /></a>
-            <nav aria-label="외부 채널">
-              <a href={NAVER_BLOG} target="_blank" rel="noopener noreferrer">네이버 블로그</a>
-              <a href={NAVER_PLACE} target="_blank" rel="noopener noreferrer">네이버 플레이스</a>
-              <a href={SMARTSTORE} target="_blank" rel="noopener noreferrer">스마트스토어</a>
-              <a href={DAANGN} target="_blank" rel="noopener noreferrer">당근마켓</a>
-            </nav>
-          </div>
-          <p className="d-legal">
-            디아이오리빙앤디자인 (DIO Living &amp; Design) · 대표 전주형 · 사업자등록번호 787-19-02131<br />
-            경기 화성시 동탄구 동탄대로6길 13 B102-2-03호 · {PHONE}<br />
-            DIO Living &amp; Design은 에코백스 제조사·공식 판매사와 무관한 독립 서비스입니다. © 2026
-          </p>
-        </div>
-      </footer>
+      <DioFooter />
 
       <div className="d-mcta">
         <a href="#estimate" className="d-btn d-btn-ghost">예상 금액</a>
