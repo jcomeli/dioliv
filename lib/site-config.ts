@@ -7,7 +7,7 @@ export const SITE_URL = "https://www.dioliv.com"
 export const SITE_NAME = "DIO LIVING & DESIGN"
 export const SITE_TITLE = "동탄 창문청소·외창청소·유리창청소 | DIO"
 export const SITE_DESCRIPTION =
-  "동탄1·2 아파트 창문·외창·유리 전문청소. 로봇과 전문장비, 수작업 마감으로 거실창·방창·창틀·방충망을 관리합니다. 사진견적과 네이버 예약 가능."
+  "동탄1·2 아파트 창문·외창·유리 전문청소. 로봇과 전문장비, 수작업 마감으로 거실창·방창·창틀·방충망을 관리합니다. 카톡 사진견적, 층수 제한 없음, 배상책임보험 가입."
 
 /** 푸터와 동일한 사업자 정보 */
 export const BUSINESS = {
