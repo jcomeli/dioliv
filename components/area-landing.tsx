@@ -65,7 +65,7 @@ export function AreaLanding({ path, city, eyebrow, h1Top, h1Em, lead, places, ma
         <div className="d-wrap">
           <div className="d-eyebrow">Service</div>
           <h2 className="d-h2">{city}에서 이렇게 작업합니다</h2>
-          <p className="d-lead">거실·방 유리와 외창, 창틀, 방충망까지 집 전체 또는 필요한 곳만 선택해 의뢰하실 수 있습니다. 로봇과 전문장비로 작업하고 마감은 수작업으로 확인합니다. 사례 기준 집 전체 작업은 평형과 오염도에 따라 다르지만 대략 4시간 안팎이 걸렸습니다.</p>
+          <p className="d-lead">거실·방 유리와 외창, 창틀, 방충망까지 집 전체 또는 필요한 곳만 선택해 의뢰하실 수 있습니다. 로봇과 전문장비로 작업하고 마감은 수작업으로 확인합니다. 작업 시간은 평형과 오염도에 따라 다르지만 보통 한 집 2~3시간이면 끝납니다.</p>
           <div className="d-cities d-rv">
             {places.map((p) => (
               <a key={p} href="#cases"><b>{p}</b><span>{city} 작업 사례 보기</span></a>
