@@ -73,7 +73,7 @@ export const reviews = [
 
 export const areas = [
   { n: "동탄", d: "1·2신도시 전 지역", main: true },
-  { n: "화성", d: "아파트 외창·유리창" },
+  { n: "화성", d: "아파트 외창·유리창", href: "/hwaseong" },
   { n: "수원", d: "아파트 외창·유리창", href: "/suwon" },
   { n: "용인", d: "아파트 외창·유리창", href: "/yongin" },
   { n: "오산", d: "아파트 외창·유리창", href: "/osan" },
