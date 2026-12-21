@@ -48,6 +48,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${SITE_URL}/osan`,
+      lastModified,
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    },
+    {
+      url: `${SITE_URL}/pyeongtaek`,
+      lastModified,
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+    },
+    {
       url: `${SITE_URL}/reviews`,
       lastModified: new Date(workLogs[0].date + "T00:00:00+09:00"),
       changeFrequency: "weekly" as const,
