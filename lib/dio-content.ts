@@ -76,8 +76,8 @@ export const areas = [
   { n: "화성", d: "아파트 외창·유리창" },
   { n: "수원", d: "아파트 외창·유리창", href: "/suwon" },
   { n: "용인", d: "아파트 외창·유리창", href: "/yongin" },
-  { n: "오산", d: "아파트 외창·유리창" },
-  { n: "평택", d: "아파트 외창·유리창" },
+  { n: "오산", d: "아파트 외창·유리창", href: "/osan" },
+  { n: "평택", d: "아파트 외창·유리창", href: "/pyeongtaek" },
 ]
 
 export const faqs = [
