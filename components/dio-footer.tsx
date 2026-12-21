@@ -18,6 +18,7 @@ export function DioFooter() {
           <nav aria-label="지역 안내">
             <a href="/suwon">수원 창문청소</a>
             <a href="/yongin">용인 창문청소</a>
+            <a href="/hwaseong">화성 창문청소</a>
             <a href="/osan">오산 창문청소</a>
             <a href="/pyeongtaek">평택 창문청소</a>
           </nav>
