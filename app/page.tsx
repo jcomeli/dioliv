@@ -211,7 +211,7 @@ export default function Home() {
           </div>
           <div className="d-cities d-rv">
             {areas.map((a) => (
-              <a key={a.n} href="#book" className={a.main ? "main" : ""}>
+              <a key={a.n} href={"href" in a && a.href ? a.href : "#book"} className={a.main ? "main" : ""}>
                 <b>{a.n} 창문청소</b><span>{a.d}</span>
               </a>
             ))}
