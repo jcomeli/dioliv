@@ -15,6 +15,12 @@ export function DioFooter() {
             <a href={SMARTSTORE} target="_blank" rel="noopener noreferrer">스마트스토어</a>
             <a href={DAANGN} target="_blank" rel="noopener noreferrer">당근마켓</a>
           </nav>
+          <nav aria-label="지역 안내">
+            <a href="/suwon">수원 창문청소</a>
+            <a href="/yongin">용인 창문청소</a>
+            <a href="/osan">오산 창문청소</a>
+            <a href="/pyeongtaek">평택 창문청소</a>
+          </nav>
         </div>
         <p className="d-legal">
           디아이오리빙앤디자인 (DIO Living &amp; Design) · 대표 전주형 · 사업자등록번호 787-19-02131<br />
