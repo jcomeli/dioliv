@@ -1,5 +1,10 @@
 // 자동 생성: 후기 사진 실제 크기 [width, height]
 export const reviewImageSizes: Record<string, [number, number]> = {
+  "/images/reviews/case-20261223-dietre-1.jpg": [1254, 940],
+  "/images/reviews/case-20261223-dietre-2.jpg": [1254, 940],
+  "/images/reviews/case-20261223-dietre-3.jpg": [1254, 940],
+  "/images/reviews/case-20261223-dietre-4.jpg": [940, 1254],
+  "/images/reviews/case-20261223-dietre-5.jpg": [940, 1254],
   "/images/reviews/case-20261221-56c3b-1.jpg": [1080, 1080],
   "/images/reviews/case-20250314-9a478-1.jpg": [1080, 719],
   "/images/reviews/case-20250314-9a478-2.jpg": [810, 1080],
