@@ -248,7 +248,7 @@ export function DioWindow() {
       </div>
       <p className="d-cap">
         <span><b>{c.name}</b> {c.desc}</span>
-        <span>창을 문지르면 청소 후 모습이 보입니다. 실제 작업 사진입니다. 전후 위치를 맞추고, 유리에 비친 빛은 보정해 덜어 냈습니다.</span>
+        <span>창을 문지르면 청소 후 모습이 보입니다. 실제 작업 사진입니다.</span>
       </p>
     </div>
   )
