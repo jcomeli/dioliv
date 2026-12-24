@@ -1,15 +1,16 @@
 import Image from "next/image"
 import "./dio.css"
+import "./home.css"
 import { DioNav } from "@/components/dio-nav"
-import { DioHeroFog } from "@/components/dio-hero-fog"
-import { DioBeforeAfter } from "@/components/dio-before-after"
+import { DioWindow } from "@/components/dio-window"
+import { DioCity } from "@/components/dio-city"
 import { DioEstimate } from "@/components/dio-estimate"
 import { DioBooking } from "@/components/dio-booking"
 import { DioReveal } from "@/components/dio-reveal"
 import { DioFooter } from "@/components/dio-footer"
 import {
   KAKAO_CHANNEL, PHONE, NAVER_PLACE, SMARTSTORE, DAANGN,
-  servedComplexes, plans, steps, trust, reviews, areas, faqs,
+  servedAreas, plans, steps, trust, reviews, areas, faqs,
 } from "@/lib/dio-content"
 import { SITE_URL } from "@/lib/site-config"
 
@@ -22,57 +23,54 @@ const faqJsonLd = {
 
 export default function Home() {
   return (
-    <main className="dio">
+    <main className="dio d-home">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <DioReveal />
       <DioNav />
 
       {/* HERO */}
       <section className="d-hero" id="top">
-        <Image className="d-hero-img" src="/images/cases/sk-after.jpg" alt="창문청소 후 선명해진 아파트 거실 전망" fill priority sizes="100vw" />
-        <DioHeroFog src="/images/cases/sk-after.jpg" />
-        <div className="d-hero-shade" />
-        <div className="d-hero-c">
-          <div className="d-wrap">
-            <span className="d-tag"><i />동탄 아파트 창문·외창·유리 전문청소</span>
-            <h1>창 너머의 풍경을,<br /><em>처음처럼 선명하게.</em></h1>
-            <p className="d-sub">창문로봇의 정밀함과 전문가의 수작업 마감. 층수 제한 없이, 한 집 2~3시간이면 끝납니다.</p>
-            <div className="d-ctas">
-              <a href={KAKAO_CHANNEL} target="_blank" rel="noopener noreferrer" className="d-btn d-btn-gold">카톡으로 사진견적 받기 <span className="d-arr">→</span></a>
-              <a href="#estimate" className="d-btn d-btn-ghost">예상 금액 계산하기</a>
+        <div className="d-stage">
+          <DioWindow />
+          <div className="d-hero-top">
+            <div className="d-wrap">
+              <p className="d-tag">동탄 아파트 창문·외창·유리 전문청소</p>
+              <h1><DioCity /> 아파트 창문,<br />처음처럼 선명하게</h1>
+              <p className="d-sub">창문로봇의 정밀함과 전문가의 수작업 마감.{" "}<br />층수 제한 없이, 한 집 2~3시간이면 끝납니다.</p>
+              <div className="d-ctas">
+                <a href={KAKAO_CHANNEL} target="_blank" rel="noopener noreferrer" className="d-btn d-btn-gold">카톡으로 사진견적 받기 <span className="d-arr">→</span></a>
+                <a href="#estimate" className="d-btn d-btn-ghost">예상 금액 계산하기</a>
+              </div>
             </div>
+          </div>
+        </div>
+        <div className="d-wrap">
             <div className="d-hero-meta">
               <div><b>8만원~</b><span>거실창 시작 가격</span></div>
               <div><b>2~3시간</b><span>한 집 작업 시간</span></div>
               <div><b>국가기술자격 2종</b><span>산업안전기사 · 산업위생관리기사</span></div>
               <div><b>배상책임보험</b><span>가입 완료</span></div>
             </div>
-          </div>
         </div>
-        <div className="d-hint" aria-hidden="true">Scroll</div>
       </section>
 
-      <div className="d-marq" aria-hidden="true">
-        <div className="d-marq-track">
-          {[...servedComplexes, ...servedComplexes].map((n, i) => <span key={i}>{n}</span>)}
-        </div>
-      </div>
-
-      {/* BEFORE / AFTER */}
-      <section className="d-pad" id="work">
+      <section className="d-served">
         <div className="d-wrap">
-          <div className="d-ba-head">
-            <div className="d-rv">
-              <div className="d-eyebrow">Before &amp; After</div>
-              <h2 className="d-h2">말보다 선명한<br />실제 고객님 댁 사진</h2>
-            </div>
+          <div className="d-served-head">
+            <h2>작업한 단지</h2>
+            <p>후기와 작업 기록에 남은 {servedAreas.reduce((n, a) => n + a.names.length, 0)}곳</p>
           </div>
-          <DioBeforeAfter />
+          {servedAreas.map((a) => (
+            <div className="d-served-row" key={a.area}>
+              <h3>{a.area}<span>{a.names.length}</span></h3>
+              <ul>{a.names.map((n) => <li key={n}>{n}</li>)}</ul>
+            </div>
+          ))}
         </div>
       </section>
 
       {/* SERVICES */}
-      <section className="d-pad d-pt0" id="service">
+      <section className="d-pad" id="service">
         <div className="d-wrap">
           <div className="d-rv">
             <div className="d-eyebrow">Services</div>
@@ -80,14 +78,14 @@ export default function Home() {
           </div>
           <div className="d-svc">
             <a href="#estimate" className="d-card d-rv">
-              <Image src="/images/cases/seodongtan-after.jpeg" alt="" fill sizes="(max-width: 640px) 100vw, 50vw" />
+              <Image src="/images/card-window.jpg" alt="" fill sizes="(max-width: 640px) 100vw, 50vw" />
               <span className="d-no">01</span>
               <h3>아파트 창문·외창 청소</h3>
               <p>거실창·방창·주방창의 실내외 유리를 창문로봇과 수작업으로. 방충망·창틀은 옵션으로 함께.</p>
               <span className="d-more">예상 금액 보기 →</span>
             </a>
             <a href="/complex" className="d-card d-rv">
-              <Image src="/images/cases/jungheung-after.jpg" alt="" fill sizes="(max-width: 640px) 100vw, 33vw" />
+              <Image src="/images/card-group.jpg" alt="" fill sizes="(max-width: 640px) 100vw, 33vw" />
               <span className="d-no">02</span>
               <h3>단지 공동구매</h3>
               <p>10세대부터 참여 할인. 입주민 공지 자료와 세대별 일정까지 준비합니다.</p>
