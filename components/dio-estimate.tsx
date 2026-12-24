@@ -41,7 +41,7 @@ export function DioEstimate() {
     window.dispatchEvent(new CustomEvent("dio:estimate", { detail: summary ? `${summary} / 예상 ${won(total)}원~` : "" }))
   }, [summary, total])
 
-  const change = (k: string, d: number) => setQty((q) => ({ ...q, [k]: Math.max(0, Math.min(10, (q[k] || 0) + d)) }))
+  const change = (k: string, d: number, max = 10) => setQty((q) => ({ ...q, [k]: Math.max(0, Math.min(max, (q[k] || 0) + d)) }))
 
   const copyAndKakao = async () => {
     const msg = ["[DIO 창문청소 견적 문의]", summary ? `- 선택: ${summary}` : "", total ? `- 예상 금액: ${won(total)}원~` : "", "- 아파트명/평형:", "- 창문 사진 첨부합니다"].filter(Boolean).join("\n")
@@ -79,9 +79,9 @@ export function DioEstimate() {
               <span>{i.price / 10000}만원{i.unit ? ` · ${i.unit}` : ""}</span>
             </div>
             <div className="d-step">
-              <button type="button" aria-label={`${i.label} 빼기`} onClick={() => change(i.key, -1)}>−</button>
+              <button type="button" aria-label={`${i.label} 빼기`} onClick={() => change(i.key, -1, i.max)}>−</button>
               <output aria-live="polite">{qty[i.key]}</output>
-              <button type="button" aria-label={`${i.label} 더하기`} onClick={() => change(i.key, 1)}>+</button>
+              <button type="button" aria-label={`${i.label} 더하기`} disabled={qty[i.key] >= (i.max ?? 10)} onClick={() => change(i.key, 1, i.max)}>+</button>
             </div>
           </div>
         ))}

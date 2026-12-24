@@ -8,30 +8,21 @@ export const SMARTSTORE = "https://smartstore.naver.com/dioliv"
 export const DAANGN =
   "https://www.daangn.com/kr/local-profile/dio%EB%A6%AC%EB%B9%99%EC%95%A4%EB%94%94%EC%9E%90%EC%9D%B8-w8feq9gkef3n/"
 
-export const servedComplexes = [
-  "동탄역 롯데캐슬",
-  "동탄역 더힐",
-  "중흥에스클래스",
-  "SK스카이뷰",
-  "서동탄자이",
-  "반도유보라 아이비파크",
-  "한화 꿈에그린 프레스티지",
-  "경남아너스빌",
-  "광교 중흥에스클래스",
-  "기흥 현대모닝사이드",
-  "평택 센트럴자이",
-  "송동 LH26단지 레이크빌",
-  "동탄역 포레너스",
-  "상록리슈빌",
+/** 작업 후기와 작업 기록에 남아 있는 단지만 적습니다 */
+export const servedAreas = [
+  { area: "동탄·화성", names: ["동탄역 롯데캐슬", "청계동 롯데캐슬 알바트로스", "동탄역 더힐", "동탄역 디에트르 퍼스티지", "동탄역 한화 꿈에그린 프레스티지", "동탄역 포레너스", "동탄역 시범더샵센트럴시티", "동탄 더샵센트럴시티 2차", "동탄역 시범대원칸타빌", "동탄 대원칸타빌포레지움", "동탄호수 아이파크", "동탄호수 하우스디더레이크", "동탄 경남아너스빌", "반도유보라 아이비파크", "행복마을 푸르지오", "영천동 상록리슈빌", "송동 LH26단지 레이크빌", "청계동 모아미래도", "남동탄 자이파밀리에", "힐스테이트 동탄포레", "장지동 호반6차", "예당마을 우미린 제일풍경채", "동탄 금강펜트리움 4차", "동탄 파라곤 2", "목동 르파비스", "동탄 신안인스빌 리베라", "산척동 중흥에스클래스", "서동탄자이", "서동탄역 더샵파크시티", "신동탄 SK뷰파크", "신동탄 롯데캐슬", "병점 신한에스빌", "안화동마을 5단지", "반정아이파크캐슬 4단지", "봉담 임광그대가"] },
+  { area: "수원·오산", names: ["호매실 경남아너스빌", "호매실역 서희스타힐스", "수원역 센트럴아반시티", "수원 SK스카이뷰", "수원 한화포레나", "수원 두산위브하늘채", "모아미래도 센트럴타운", "매탄 레이크", "영통 삼성태영", "영통 SK뷰", "오산 원동 힐스테이트"] },
+  { area: "용인·광교", names: ["기흥 현대모닝사이드", "기흥 푸르지오 포레피스", "기흥 코오롱 하늘채", "기흥 신창미션힐", "흥덕마을 호반베르디움", "구성자이 3차", "구성 데코빌리지", "동천센트럴자이", "성복역 현대홈타운", "죽전 더샵보정애비뉴", "역북동 서희스타힐스포레스트", "광교 중흥에스클래스", "광교 아이파크", "광교 더리브"] },
+  { area: "평택·분당·광주", names: ["평택 센트럴자이", "평택 소사벌더샵", "분당 파크타운", "분당 SK뷰파크", "광주 헤라빌리지"] },
 ]
+export const servedComplexes = servedAreas.flatMap((a) => a.names)
 
+/** 전후 사진은 같은 자리에서 찍은 두 장을 겹쳐 같은 크기로 잘라 낸 것입니다. 유리에 비친 실내 빛은 전후 모두 보정해 덜어 냈습니다 */
 export const cases = [
-  { key: "jungheung", name: "동탄 중흥에스클래스", desc: "거실 외창 · 물때 제거", before: "/images/cases/jungheung-before.jpg", after: "/images/cases/jungheung-after.jpg" },
-  { key: "sk", name: "SK스카이뷰", desc: "거실 외창 · 실제 작업", before: "/images/cases/sk-before.jpg", after: "/images/cases/sk-after.jpg" },
-  { key: "seodongtan", name: "서동탄자이", desc: "고층 거실창 · 실제 작업", before: "/images/cases/seodongtan-before.jpeg", after: "/images/cases/seodongtan-after.jpeg" },
+  { key: "albatross", name: "청계동 롯데캐슬 알바트로스", desc: "46평 · 빗물 얼룩 제거", before: "/images/cases/albatross-before.jpg", after: "/images/cases/albatross-after.jpg" },
 ]
 
-export type WindowItem = { key: string; label: string; price: number; unit?: string; image?: string }
+export type WindowItem = { key: string; label: string; price: number; unit?: string; image?: string; max?: number }
 
 export const windowItems: WindowItem[] = [
   { key: "living_sym", label: "거실창 기본 (대칭형)", price: 100000, image: "/images/windows/living-sym.png" },
@@ -39,7 +30,7 @@ export const windowItems: WindowItem[] = [
   { key: "split", label: "입면분할창", price: 160000, image: "/images/windows/split.png" },
   { key: "room", label: "방창", price: 40000, unit: "개당", image: "/images/windows/room-1.png" },
   { key: "railing", label: "유리난간", price: 10000, unit: "개당" },
-  { key: "screen", label: "방충망·창틀 (집 전체)", price: 100000, unit: "옵션" },
+  { key: "screen", label: "방충망·창틀 (집 전체)", price: 100000, unit: "옵션", max: 1 },
 ]
 
 export const plans = [
