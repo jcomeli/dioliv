@@ -5,6 +5,7 @@ import { DioReveal } from "@/components/dio-reveal"
 import { DioFooter } from "@/components/dio-footer"
 import { KAKAO_CHANNEL, PHONE } from "@/lib/dio-content"
 import { partnerApartments } from "@/lib/partner-apartments"
+import { GROUP_PRICES, manwon } from "@/lib/prices"
 
 const benefits = [
   { value: "10세대부터", title: "참여 세대별 할인", text: "참여가 늘수록 세대별 비용을 낮춰 공동구매 혜택이 분명해집니다." },
@@ -17,12 +18,7 @@ const steps = [
   { t: "신청·일정 확정", d: "참여 세대를 취합하고 동별·라인별 작업 일정을 정리합니다." },
   { t: "방문 작업·검수", d: "세대별 작업 전후를 확인하고 현장을 깔끔하게 마무리합니다." },
 ]
-const prices = [
-  ["거실창 대칭형", "10만원", "9만원", "8.5만원"],
-  ["거실창 비대칭형", "8만원", "7.2만원", "6.8만원"],
-  ["방창", "4만원", "3.6만원", "3.4만원"],
-  ["유리난간·기타", "2만원", "1.8만원", "1.7만원"],
-]
+const prices = GROUP_PRICES.map(([name, ...v]) => [name, ...v.map(manwon)])
 const faqs = [
   ["누가 신청할 수 있나요?", "입주민대표회의, 관리사무소, 공동구매 담당자 또는 입주민 누구나 제휴를 제안할 수 있습니다."],
   ["최소 참여 세대가 있나요?", "개별 진행도 가능하며, 10세대 이상부터 공동구매 할인 단가가 적용됩니다."],

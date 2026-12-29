@@ -584,3 +584,7 @@ html:has(.dio:not(.d-home)){scroll-padding-top:72px}
 /* 칸 수가 모자란 줄에 회색 빈칸이 남지 않게 선은 칸에 그립니다 */
 .dio:not(.d-home) .d-cities,.dio:not(.d-home) .d-facts{background:none;border:0;gap:1px;padding:1px}
 .dio:not(.d-home) .d-cities a,.dio:not(.d-home) .d-facts div{box-shadow:0 0 0 1px var(--line)}
+
+/* 서비스 상세페이지 견적 상자 */
+.dio:not(.d-home) .d-svc-calc{background:#fff;border:1px solid var(--line-d);margin-top:40px}
+.dio:not(.d-home) .d-svc-calc .d-btn-ink{color:#fff}

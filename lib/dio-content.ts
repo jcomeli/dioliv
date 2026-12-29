@@ -1,5 +1,7 @@
 /** 메인 페이지(프리미엄 리뉴얼)에서 쓰는 문구·데이터 모음. 내용 수정은 이 파일에서 하면 됩니다. */
 
+import { PRICE } from "@/lib/prices"
+
 export const KAKAO_CHANNEL = "https://pf.kakao.com/_lfCjn/chat"
 export const PHONE = "010-2643-1922"
 export const NAVER_PLACE = "https://naver.me/xExIe66q"
@@ -25,17 +27,17 @@ export const cases = [
 export type WindowItem = { key: string; label: string; price: number; unit?: string; image?: string; max?: number }
 
 export const windowItems: WindowItem[] = [
-  { key: "living_sym", label: "거실창 기본 (대칭형)", price: 100000, image: "/images/windows/living-sym.png" },
-  { key: "living_asym", label: "거실창 비대칭형", price: 80000, image: "/images/windows/living-asym.png" },
-  { key: "split", label: "입면분할창", price: 160000, image: "/images/windows/split.png" },
-  { key: "room", label: "방창", price: 40000, unit: "개당", image: "/images/windows/room-1.png" },
-  { key: "railing", label: "유리난간", price: 10000, unit: "개당" },
-  { key: "screen", label: "방충망·창틀 (집 전체)", price: 100000, unit: "옵션", max: 1 },
+  { key: "living_sym", label: "거실창 기본 (대칭형)", price: PRICE.livingSym, image: "/images/windows/living-sym.png" },
+  { key: "living_asym", label: "거실창 비대칭형", price: PRICE.livingAsym, image: "/images/windows/living-asym.png" },
+  { key: "split", label: "입면분할창", price: PRICE.split, image: "/images/windows/split.png" },
+  { key: "room", label: "방창", price: PRICE.room, unit: "개당", image: "/images/windows/room-1.png" },
+  { key: "railing", label: "유리난간", price: PRICE.railing, unit: "개당" },
+  { key: "screen", label: "방충망·창틀 (집 전체)", price: PRICE.screenFrame, unit: "옵션", max: 1 },
 ]
 
 export const plans = [
-  { k: "거실 메인창 (비대칭형)", name: "Basic", price: "80,000", time: "약 60분", items: ["창문로봇 + 수작업 마감", "실내창·외부창 기본 포함", "친환경 세정제 사용"] },
-  { k: "대칭형 거실창 1 + 방창 2", name: "Standard", price: "180,000", time: "약 90분 · 추천", items: ["Basic 전체 포함", "방창 2개 실내외 청소", "모서리·가장자리 수작업 마감"], highlight: true },
+  { k: "거실 메인창 (비대칭형)", name: "Basic", price: PRICE.livingAsym.toLocaleString("ko-KR"), time: "약 60분", items: ["창문로봇 + 수작업 마감", "실내창·외부창 기본 포함", "친환경 세정제 사용"] },
+  { k: "대칭형 거실창 1 + 방창 2", name: "Standard", price: PRICE.standardSet.toLocaleString("ko-KR"), time: "약 90분 · 추천", items: ["Basic 전체 포함", "방창 2개 실내외 청소", "모서리·가장자리 수작업 마감"], highlight: true },
   { k: "거실 1 + 방 n / 특수 구조", name: "Bespoke", price: null, time: "시간 협의", items: ["Standard 전체 포함", "방 추가·특수 구조 대응", "유리난간·창틀·레일 청소 가능", "층수 제한 없음"] },
 ]
 

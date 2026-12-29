@@ -16,6 +16,8 @@ export function ConversionTracking() {
       if (!link) return
 
       const href = link.getAttribute("href") ?? ""
+      // 서비스 상세페이지에서 누른 문의는 어떤 서비스였는지 함께 기록합니다.
+      const service = window.location.pathname.match(/^\/services\/([^/]+)/)?.[1] ?? "main"
       const location = link.closest("header")
         ? "header"
         : link.closest("footer")
@@ -23,15 +25,15 @@ export function ConversionTracking() {
           : "content"
 
       if (href.startsWith("tel:")) {
-        trackEvent("click_phone", { location })
+        trackEvent("click_phone", { location, service })
         trackNaverLead()
       } else if (href.includes("pf.kakao.com")) {
-        trackEvent("click_kakao", { location })
+        trackEvent("click_kakao", { location, service })
         trackNaverLead()
       } else if (href === "#estimate") {
-        trackEvent("click_estimate", { location })
+        trackEvent("click_estimate", { location, service })
       } else if (href.includes("naver.me/xExIe66q")) {
-        trackEvent("click_naver_place", { location })
+        trackEvent("click_naver_place", { location, service })
       }
     }
 
