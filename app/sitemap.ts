@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next"
 import { SITE_URL } from "@/lib/site-config"
 import { workLogs } from "@/lib/work-logs"
+import { visibleServices } from "@/lib/services"
 
 /**
  * 사이트맵 (구글·네이버 검색엔진 제출용)
@@ -71,6 +72,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly" as const,
       priority: 0.8,
     },
+    ...["", ...visibleServices().map((s) => `/${s.slug}`)].map((path) => ({
+      url: `${SITE_URL}/services${path}`,
+      lastModified: new Date("2026-12-29T00:00:00+09:00"),
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
     ...workLogs.map((w) => ({
       url: `${SITE_URL}/reviews/${w.slug}`,
       lastModified: new Date(w.date + "T00:00:00+09:00"),

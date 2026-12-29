@@ -9,6 +9,7 @@ import { KAKAO_CHANNEL, PHONE, NAVER_PLACE } from "@/lib/dio-content"
 import { getService, visibleServices } from "@/lib/services"
 import { details } from "@/lib/service-details"
 import { manwon } from "@/lib/prices"
+import { ogBase, serviceJsonLd } from "@/lib/service-seo"
 import { workLogs, workLogCover, workLogSummary } from "@/lib/work-logs"
 
 export const dynamicParams = false
@@ -19,12 +20,13 @@ type Props = { params: Promise<{ slug: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = getService((await params).slug)
   if (!s) return {}
+  const url = `/services/${s.slug}`
   return {
-    title: s.name,
-    description: s.lead,
-    alternates: { canonical: `/services/${s.slug}` },
-    // 대표 승인 전에는 검색에 노출하지 않습니다.
-    robots: { index: false, follow: true },
+    title: s.seoTitle,
+    description: s.seoDesc,
+    alternates: { canonical: url },
+    openGraph: { ...ogBase, url, title: s.seoTitle, description: s.seoDesc },
+    twitter: { card: "summary_large_image", title: s.seoTitle, description: s.seoDesc },
   }
 }
 
@@ -40,6 +42,7 @@ export default async function ServicePage({ params }: Props) {
 
   return (
     <main className="dio">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd(s, ready)) }} />
       <DioNav />
 
       <section className="d-pad d-dark d-lite">
@@ -210,7 +213,7 @@ export default async function ServicePage({ params }: Props) {
         <div className="d-wrap">
           <h2 className="d-h2">다른 서비스</h2>
           <div className="d-svc-more">
-            {others.map((o) => <a key={o.slug} href={`/services/${o.slug}`}>{o.name}{o.published ? "" : " · 준비 중"}</a>)}
+            {others.map((o) => <a key={o.slug} href={`/services/${o.slug}`}>{o.name}{o.status === "판매 가능" ? "" : " · 사전 상담"}</a>)}
             <a href="/services">전체 보기 →</a>
           </div>
         </div>

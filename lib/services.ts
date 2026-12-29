@@ -2,7 +2,7 @@
  * 홈케어 서비스 상세페이지 데이터.
  * - published: 운영(Production)에 공개할지. false면 운영에서는 404, Preview/로컬에서만 "준비 중"으로 보입니다.
  * - 가격은 lib/prices.ts의 게시 중인 값만 씁니다. 확정 전 가격은 여기에도 적지 않습니다.
- * - 모든 /services 페이지는 대표 승인 전까지 noindex이며 사이트맵·메뉴에 넣지 않습니다.
+ * - 2026-12-29 대표 지시로 전체 공개·검색 노출. "판매 가능"이 아닌 서비스에는 가격·예약을 넣지 않습니다.
  */
 import { windowItems, type WindowItem } from "@/lib/dio-content"
 
@@ -14,6 +14,9 @@ export type Service = {
   status: ServiceStatus
   published: boolean
   lead: string
+  /** 검색 결과용 제목·설명. 첫 화면과 지역 페이지의 검색어와 겹치지 않게 적습니다. */
+  seoTitle: string
+  seoDesc: string
   scope: string[]
   limits: string[]
   /** 견적에서 고를 수 있는 항목. price가 있으면 합산합니다. */
@@ -29,6 +32,7 @@ const opts = (...labels: string[]) => labels.map((label, i) => ({ key: `o${i}`, 
 export const services: Service[] = [
   {
     slug: "window-cleaning", name: "아파트 창문·외창 청소", status: "판매 가능", published: true,
+    seoTitle: "아파트 창문·외창 청소 작업 범위·가격", seoDesc: "거실창·방창 안팎 유리청소의 작업 범위, 시작 가격, 진행 순서, 견적 비교 확인 항목을 안내합니다.",
     lead: "거실창·방창의 안팎 유리를 창문로봇과 수작업으로 청소합니다. 필요한 창만 골라 맡기셔도 됩니다.",
     scope: ["거실창·방창 실내외 유리", "유리난간(선택)", "방충망·창틀(집 전체 선택)"],
     limits: ["복층유리 내부 습기, 백화, 유리 손상은 청소로 없어지지 않습니다.", "창 구조와 안전 조건에 따라 작업할 수 없는 창은 먼저 말씀드립니다.", "영하의 결빙 위험, 강풍·폭우에는 일정을 조정합니다."],
@@ -37,43 +41,51 @@ export const services: Service[] = [
   },
   {
     slug: "commercial-cleaning", name: "상가 유리청소", status: "판매 가능", published: true,
+    seoTitle: "상가 유리청소·쇼윈도 청소 안내", seoDesc: "매장 전면 유리와 쇼윈도, 유리문 청소의 작업 범위와 견적 방법, 정기 관리 상담을 안내합니다.",
     lead: "매장 전면 유리와 쇼윈도를 청소합니다. 면적과 높이, 작업 시간대가 달라 사진을 보고 견적을 안내합니다.",
     scope: ["매장 전면 유리·쇼윈도", "유리문", "정기 관리 주기 상담"],
     limits: ["높은 곳은 현장 안전 조건에 따라 제한될 수 있습니다.", "유리 손상과 부식은 청소로 없어지지 않습니다."],
     options: opts("전면 유리(칸)", "유리문(짝)"), photos: ["상호와 위치(동 단위)", "매장 전면 전체 사진", "높이를 알 수 있는 사진", "원하는 작업 시간대와 주기"],
   },
   {
-    slug: "screen-replacement", name: "방충망 교체", status: "교육 필요", published: false,
+    slug: "screen-replacement", name: "방충망 교체", status: "교육 필요", published: true,
+    seoTitle: "방충망 교체 사전 상담", seoDesc: "방충망 교체를 준비 중입니다. 망 종류와 견적 비교 시 확인할 항목을 안내하고 사전 상담을 받습니다.",
     lead: "찢어지거나 처진 방충망 교체를 준비하고 있습니다.", scope: ["미세방충망", "블랙스텐 방충망", "방충망 부품"],
     limits: ["틀이 휘거나 깨진 경우는 망 교체만으로 해결되지 않습니다."], options: opts("소형 방충망", "대형 방충망"), photos: askPhotos,
   },
   {
-    slug: "sash-repair", name: "샷시 부품 수리", status: "협력업체 필요", published: false,
+    slug: "sash-repair", name: "샷시 부품 수리", status: "협력업체 필요", published: true,
+    seoTitle: "샷시 롤러·손잡이·잠금장치 수리 사전 상담", seoDesc: "뻑뻑한 창, 헐거운 손잡이·크리센트 등 샷시 부품 수리를 준비 중이며 사전 상담을 받습니다.",
     lead: "뻑뻑한 창, 헐거운 손잡이·잠금장치 상담을 준비하고 있습니다.", scope: ["롤러", "레일", "자동손잡이", "크리센트"],
     limits: ["단종 부품과 유리 교체는 어려울 수 있습니다.", "큰 창은 직접 빼지 마세요."], options: opts("롤러(창 1짝)", "손잡이", "크리센트"), photos: askPhotos,
   },
   {
-    slug: "draft-proofing", name: "외풍·먼지 차단", status: "협력업체 필요", published: false,
+    slug: "draft-proofing", name: "외풍·먼지 차단", status: "협력업체 필요", published: true,
+    seoTitle: "창틀 외풍·먼지 차단 사전 상담", seoDesc: "닫은 창으로 들어오는 찬바람과 먼지, 모헤어 상태 점검을 준비 중이며 사전 상담을 받습니다.",
     lead: "창을 닫아도 들어오는 찬바람과 창틀 먼지 상담을 준비하고 있습니다.", scope: ["모헤어 상태 확인·교체", "틈 차단 자재 상담"],
     limits: ["여닫이·시스템창, 변형된 창틀은 적용이 어려울 수 있습니다.", "결로 해결을 보장하지 않습니다."], options: opts("점검할 창"), photos: askPhotos,
   },
   {
-    slug: "mold-removal", name: "창틀·베란다 곰팡이", status: "교육 필요", published: false,
+    slug: "mold-removal", name: "창틀·베란다 곰팡이", status: "교육 필요", published: true,
+    seoTitle: "창틀 실리콘·베란다 곰팡이 사전 상담", seoDesc: "창틀 실리콘과 베란다 표면 곰팡이의 확인 사항을 안내하고 사전 상담을 받습니다.",
     lead: "창틀 실리콘과 베란다 표면 곰팡이 상담을 준비하고 있습니다.", scope: ["창틀·실리콘 표면", "베란다 벽면 표면"],
     limits: ["누수·단열 문제는 원인 점검이 먼저입니다.", "재발하지 않는다고 약속하지 않습니다."], options: opts("창틀 곰팡이(곳)", "베란다"), photos: askPhotos,
   },
   {
-    slug: "glass-restoration", name: "유리 연마·복원", status: "보류", published: false,
+    slug: "glass-restoration", name: "유리 연마·복원", status: "보류", published: true,
+    seoTitle: "유리 흠집·백화 연마 복원 안내", seoDesc: "유리 흠집·백화의 연마·복원은 검토 단계이며 현재 접수하지 않습니다.",
     lead: "흠집·백화 유리의 연마와 복원은 검토 단계입니다.", scope: ["검토 중"],
     limits: ["현재 접수하지 않습니다."], options: [], photos: askPhotos,
   },
   {
-    slug: "mattress-cleaning", name: "매트리스 청소", status: "수요 조사", published: false,
+    slug: "mattress-cleaning", name: "매트리스 청소", status: "수요 조사", published: true,
+    seoTitle: "매트리스 청소 수요 조사", seoDesc: "매트리스 건식·습식 청소를 검토 중입니다. 판매 전 단계로 의견을 받고 있습니다.",
     lead: "매트리스 건식·습식 청소 수요를 확인하고 있습니다.", scope: ["건식", "습식"],
     limits: ["아직 판매하지 않습니다."], options: opts("매트리스"), photos: askPhotos,
   },
   {
-    slug: "sofa-cleaning", name: "패브릭 소파·카페트 청소", status: "수요 조사", published: false,
+    slug: "sofa-cleaning", name: "패브릭 소파·카페트 청소", status: "수요 조사", published: true,
+    seoTitle: "패브릭 소파·카페트 청소 수요 조사", seoDesc: "패브릭 소파와 카페트 청소를 검토 중입니다. 판매 전 단계로 의견을 받고 있습니다.",
     lead: "패브릭 소파와 카페트 청소 수요를 확인하고 있습니다.", scope: ["패브릭 소파", "카페트"],
     limits: ["아직 판매하지 않습니다."], options: opts("소파", "카페트"), photos: askPhotos,
   },
