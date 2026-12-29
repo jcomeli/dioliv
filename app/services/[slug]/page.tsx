@@ -6,7 +6,7 @@ import { DioNav } from "@/components/dio-nav"
 import { DioFooter } from "@/components/dio-footer"
 import { DioServiceQuote } from "@/components/dio-service-quote"
 import { KAKAO_CHANNEL, PHONE, NAVER_PLACE } from "@/lib/dio-content"
-import { getService, visibleServices } from "@/lib/services"
+import { getService, visibleServices, REGIONS } from "@/lib/services"
 import { details } from "@/lib/service-details"
 import { manwon } from "@/lib/prices"
 import { ogBase, serviceJsonLd } from "@/lib/service-seo"
@@ -34,6 +34,7 @@ export default async function ServicePage({ params }: Props) {
   const s = getService((await params).slug)
   if (!s) notFound()
   const ready = s.status === "판매 가능"
+  const quote = s.status === "견적 상담"
   const d = details[s.slug]
   const picked = d.logSlugs ? d.logSlugs.map((slug) => workLogs.find((w) => w.slug === slug)).filter((w) => w !== undefined) : []
   const logs = picked.length ? picked : s.logMatch ? workLogs.filter((w) => w.kind === "review" && s.logMatch!.test(w.scope)).slice(0, 3) : []
@@ -47,11 +48,11 @@ export default async function ServicePage({ params }: Props) {
 
       <section className="d-pad d-dark d-lite">
         <div className="d-wrap">
-          <div className="d-eyebrow">{ready ? "Service" : "준비 중 · 사전 상담"}</div>
-          <h1 className="d-h1">{s.name}</h1>
+          <div className="d-eyebrow">{ready ? "Service" : quote ? "사진 견적" : "준비 중 · 사전 상담"}</div>
+          <h1 className="d-h1">{s.h1 ?? s.name}</h1>
           <p className="d-lead">{s.lead}</p>
           <div className="d-ctas">
-            <a href={KAKAO_CHANNEL} target="_blank" rel="noopener noreferrer" className="d-btn d-btn-gold">{ready ? "카톡으로 사진견적 받기" : "카톡으로 사전 상담"} <span className="d-arr">→</span></a>
+            <a href={KAKAO_CHANNEL} target="_blank" rel="noopener noreferrer" className="d-btn d-btn-gold">{ready || quote ? "카톡으로 사진견적 받기" : "카톡으로 사전 상담"} <span className="d-arr">→</span></a>
             <a href={`tel:${PHONE}`} className="d-btn d-btn-ghost">전화 상담</a>
             {ready && <a href={NAVER_PLACE} target="_blank" rel="noopener noreferrer" className="d-btn d-btn-ghost">네이버 예약</a>}
           </div>
@@ -128,7 +129,7 @@ export default async function ServicePage({ params }: Props) {
           <div className="d-wrap d-faq">
             <div>
               <div className="d-eyebrow">Process</div>
-              <h2 className="d-h2">{ready ? "진행 순서" : "상담 순서"}</h2>
+              <h2 className="d-h2">{ready || quote ? "진행 순서" : "상담 순서"}</h2>
             </div>
             <ol className="d-svc-steps">
               {d.steps.map((x) => <li key={x.t}><b>{x.t}</b><span>{x.d}</span></li>)}
@@ -163,9 +164,9 @@ export default async function ServicePage({ params }: Props) {
         <section className="d-pad d-dark" id="estimate">
           <div className="d-wrap">
             <div className="d-eyebrow">Estimate</div>
-            <h2 className="d-h2">{ready ? "선택하고 견적 보내기" : "상담 내용 정리하기"}</h2>
+            <h2 className="d-h2">{ready || quote ? "선택하고 견적 보내기" : "상담 내용 정리하기"}</h2>
             <p className="d-lead">보내주실 것: {s.photos.join(", ")}</p>
-            <DioServiceQuote slug={s.slug} name={s.name} ready={ready} options={s.options.map((o) => ({ key: o.key, label: o.label, price: ready ? o.price : undefined, unit: o.unit, max: o.max }))} photos={s.photos} />
+            <DioServiceQuote slug={s.slug} name={s.name} ready={ready} quote={quote} options={s.options.map((o) => ({ key: o.key, label: o.label, price: ready ? o.price : undefined, unit: o.unit, max: o.max }))} photos={s.photos} />
           </div>
         </section>
       )}
@@ -209,11 +210,24 @@ export default async function ServicePage({ params }: Props) {
         </div>
       </section>
 
+      {quote && (
+        <section className="d-pad">
+          <div className="d-wrap">
+            <div className="d-eyebrow">Area</div>
+            <h2 className="d-h2">{s.name} 방문 지역</h2>
+            <p className="d-lead">{REGIONS.join(", ")} 아파트 문의를 받습니다. 거리와 일정에 따라 가능 여부를 먼저 안내합니다.</p>
+            <div className="d-svc-more">
+              {[["hwaseong", "화성"], ["suwon", "수원"], ["osan", "오산"], ["yongin", "용인"], ["pyeongtaek", "평택"]].map(([path, city]) => <a key={path} href={`/${path}`}>{city} 작업 후기</a>)}
+            </div>
+          </div>
+        </section>
+      )}
+
       <section className="d-pad">
         <div className="d-wrap">
           <h2 className="d-h2">다른 서비스</h2>
           <div className="d-svc-more">
-            {others.map((o) => <a key={o.slug} href={`/services/${o.slug}`}>{o.name}{o.status === "판매 가능" ? "" : " · 사전 상담"}</a>)}
+            {others.map((o) => <a key={o.slug} href={`/services/${o.slug}`}>{o.name}{o.status === "판매 가능" || o.status === "견적 상담" ? "" : " · 사전 상담"}</a>)}
             <a href="/services">전체 보기 →</a>
           </div>
         </div>
@@ -222,7 +236,7 @@ export default async function ServicePage({ params }: Props) {
       <DioFooter />
       <div className="d-mcta">
         <a href={`tel:${PHONE}`} className="d-btn d-btn-ghost">전화</a>
-        <a href={KAKAO_CHANNEL} target="_blank" rel="noopener noreferrer" className="d-btn d-btn-gold">{ready ? "카톡 사진견적" : "카톡 사전 상담"}</a>
+        <a href={KAKAO_CHANNEL} target="_blank" rel="noopener noreferrer" className="d-btn d-btn-gold">{ready || quote ? "카톡 사진견적" : "카톡 사전 상담"}</a>
       </div>
     </main>
   )

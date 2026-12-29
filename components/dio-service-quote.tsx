@@ -8,7 +8,7 @@ import { trackNaverLead } from "@/lib/naver-conversion"
 type Option = { key: string; label: string; price?: number; unit?: string; max?: number }
 
 /** 서비스·옵션을 고르면 문의 문구를 만들어 복사하고 카카오톡을 엽니다. 가격이 있는 항목만 합산합니다. */
-export function DioServiceQuote({ slug, name, ready, options, photos }: { slug: string; name: string; ready: boolean; options: Option[]; photos: string[] }) {
+export function DioServiceQuote({ slug, name, ready, quote = false, options, photos }: { slug: string; name: string; ready: boolean; quote?: boolean; options: Option[]; photos: string[] }) {
   const [qty, setQty] = useState<Record<string, number>>({})
   const [copied, setCopied] = useState(false)
   const picked = options.filter((o) => qty[o.key])
@@ -17,7 +17,7 @@ export function DioServiceQuote({ slug, name, ready, options, photos }: { slug: 
 
   const send = async () => {
     const msg = [
-      `[DIO ${name} ${ready ? "견적 문의" : "사전 상담"}]`,
+      `[DIO ${name} ${ready || quote ? "견적 문의" : "사전 상담"}]`,
       picked.length ? `- 선택: ${picked.map((o) => `${o.label} ${qty[o.key]}`).join(", ")}` : "",
       total ? `- 예상 금액: ${total.toLocaleString("ko-KR")}원~` : "",
       ...photos.map((p) => `- ${p}: `),
@@ -28,7 +28,7 @@ export function DioServiceQuote({ slug, name, ready, options, photos }: { slug: 
       setTimeout(() => setCopied(false), 2500)
     } catch {}
     trackEvent("service_quote_copy", { service: slug })
-    if (ready) trackNaverLead()
+    if (ready || quote) trackNaverLead()
     window.open(KAKAO_CHANNEL, "_blank", "noopener,noreferrer")
   }
 
@@ -56,7 +56,7 @@ export function DioServiceQuote({ slug, name, ready, options, photos }: { slug: 
           {copied ? "복사 완료! 카톡에 붙여넣기" : "내용 복사하고 카톡 문의"} <span className="d-arr">→</span>
         </button>
       </div>
-      <p className="d-note">{ready ? "시작 가격 기준입니다. 방문 전에 최종 금액을 안내드립니다." : "준비 중인 서비스라 예약과 결제는 받지 않습니다."}</p>
+      <p className="d-note">{ready ? "시작 가격 기준입니다. 방문 전에 최종 금액을 안내드립니다." : quote ? "사진 확인 후 금액을 안내드립니다. 이 문의는 예약이 아닙니다." : "준비 중인 서비스라 예약과 결제는 받지 않습니다."}</p>
     </div>
   )
 }

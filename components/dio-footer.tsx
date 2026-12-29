@@ -22,6 +22,14 @@ export function DioFooter() {
             <a href="/osan">오산 창문청소</a>
             <a href="/pyeongtaek">평택 창문청소</a>
           </nav>
+          <nav aria-label="홈케어 서비스">
+            <a href="/services/screen-replacement">동탄 방충망 수리</a>
+            <a href="/services/sash-repair">동탄 샷시 수리</a>
+            <a href="/services/draft-proofing">동탄 방풍시공</a>
+            <a href="/services/mold-removal">동탄 곰팡이 청소</a>
+            <a href="/services/mattress-cleaning">동탄 매트리스 청소</a>
+            <a href="/services/sofa-cleaning">동탄 소파 청소</a>
+          </nav>
         </div>
         <p className="d-legal">
           디아이오리빙앤디자인 (DIO Living &amp; Design) · 대표 전주형 · 사업자등록번호 787-19-02131<br />

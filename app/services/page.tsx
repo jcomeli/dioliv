@@ -6,7 +6,7 @@ import { KAKAO_CHANNEL, PHONE } from "@/lib/dio-content"
 import { visibleServices } from "@/lib/services"
 import { ogBase } from "@/lib/service-seo"
 
-const title = "홈케어 서비스 안내"
+const title = "동탄 홈케어 서비스 안내 (화성·수원·오산·용인·평택)"
 const description = "아파트 창문·상가 유리청소와 방충망·샷시·곰팡이 등 디아이오리빙앤디자인의 홈케어 서비스와 상담 안내입니다."
 
 export const metadata: Metadata = {
@@ -34,7 +34,7 @@ export default function ServicesPage() {
           <div className="d-svc-list">
             {visibleServices().map((s) => (
               <a key={s.slug} href={`/services/${s.slug}`}>
-                <h3>{s.name}{s.status === "판매 가능" ? "" : " · 사전 상담"}</h3>
+                <h3>{s.name}{s.status === "판매 가능" || s.status === "견적 상담" ? "" : " · 사전 상담"}</h3>
                 <p>{s.lead}</p>
                 <span>자세히 보기 →</span>
               </a>
