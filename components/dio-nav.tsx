@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation"
 import { KAKAO_CHANNEL } from "@/lib/dio-content"
 
 const links = [
+  { href: "/services", label: "서비스" },
   { href: "/#work", label: "작업 사례" },
   { href: "/#estimate", label: "견적" },
   { href: "/#pricing", label: "가격" },

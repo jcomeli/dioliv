@@ -19,7 +19,6 @@ export type Service = {
   /** 견적에서 고를 수 있는 항목. price가 있으면 합산합니다. */
   options: (Omit<WindowItem, "price"> & { price?: number })[]
   photos: string[]
-  faqs: { q: string; a: string }[]
   /** 작업 후기 중 함께 보여줄 글 */
   logMatch?: RegExp
 }
@@ -34,11 +33,6 @@ export const services: Service[] = [
     scope: ["거실창·방창 실내외 유리", "유리난간(선택)", "방충망·창틀(집 전체 선택)"],
     limits: ["복층유리 내부 습기, 백화, 유리 손상은 청소로 없어지지 않습니다.", "창 구조와 안전 조건에 따라 작업할 수 없는 창은 먼저 말씀드립니다.", "영하의 결빙 위험, 강풍·폭우에는 일정을 조정합니다."],
     options: windowItems, photos: ["아파트명과 평형", "청소할 창 전체 사진", "창이 열리는 구조 사진", "희망 날짜"],
-    faqs: [
-      { q: "거실창만 맡겨도 되나요?", a: "네. 필요한 창만 선택해 견적을 받을 수 있습니다." },
-      { q: "작업 시간은 얼마나 걸리나요?", a: "평형과 오염도에 따라 다르지만 보통 한 집 2~3시간입니다." },
-      { q: "표시 금액이 최종 금액인가요?", a: "시작 가격입니다. 창 크기·구조·오염도를 사진으로 확인하고 방문 전에 최종 금액을 안내합니다." },
-    ],
     logMatch: /외창|유리/,
   },
   {
@@ -47,52 +41,41 @@ export const services: Service[] = [
     scope: ["매장 전면 유리·쇼윈도", "유리문", "정기 관리 주기 상담"],
     limits: ["높은 곳은 현장 안전 조건에 따라 제한될 수 있습니다.", "유리 손상과 부식은 청소로 없어지지 않습니다."],
     options: opts("전면 유리(칸)", "유리문(짝)"), photos: ["상호와 위치(동 단위)", "매장 전면 전체 사진", "높이를 알 수 있는 사진", "원하는 작업 시간대와 주기"],
-    faqs: [
-      { q: "영업 전 작업이 가능한가요?", a: "원하는 시간대를 알려주시면 가능 여부를 확인합니다." },
-      { q: "정기 관리도 되나요?", a: "주기와 범위를 협의한 뒤 안내합니다." },
-    ],
   },
   {
     slug: "screen-replacement", name: "방충망 교체", status: "교육 필요", published: false,
     lead: "찢어지거나 처진 방충망 교체를 준비하고 있습니다.", scope: ["미세방충망", "블랙스텐 방충망", "방충망 부품"],
     limits: ["틀이 휘거나 깨진 경우는 망 교체만으로 해결되지 않습니다."], options: opts("소형 방충망", "대형 방충망"), photos: askPhotos,
-    faqs: [{ q: "지금 예약할 수 있나요?", a: "아직 준비 중이라 사전 상담만 받습니다." }],
   },
   {
     slug: "sash-repair", name: "샷시 부품 수리", status: "협력업체 필요", published: false,
     lead: "뻑뻑한 창, 헐거운 손잡이·잠금장치 상담을 준비하고 있습니다.", scope: ["롤러", "레일", "자동손잡이", "크리센트"],
     limits: ["단종 부품과 유리 교체는 어려울 수 있습니다.", "큰 창은 직접 빼지 마세요."], options: opts("롤러(창 1짝)", "손잡이", "크리센트"), photos: askPhotos,
-    faqs: [{ q: "지금 예약할 수 있나요?", a: "시공 방식을 정하는 중이라 사전 상담만 받습니다." }],
   },
   {
     slug: "draft-proofing", name: "외풍·먼지 차단", status: "협력업체 필요", published: false,
     lead: "창을 닫아도 들어오는 찬바람과 창틀 먼지 상담을 준비하고 있습니다.", scope: ["모헤어 상태 확인·교체", "틈 차단 자재 상담"],
     limits: ["여닫이·시스템창, 변형된 창틀은 적용이 어려울 수 있습니다.", "결로 해결을 보장하지 않습니다."], options: opts("점검할 창"), photos: askPhotos,
-    faqs: [{ q: "결로도 없어지나요?", a: "결로는 실내 습도·단열과 관련이 있어 틈 차단으로 없어진다고 말씀드리지 않습니다." }],
   },
   {
     slug: "mold-removal", name: "창틀·베란다 곰팡이", status: "교육 필요", published: false,
     lead: "창틀 실리콘과 베란다 표면 곰팡이 상담을 준비하고 있습니다.", scope: ["창틀·실리콘 표면", "베란다 벽면 표면"],
     limits: ["누수·단열 문제는 원인 점검이 먼저입니다.", "재발하지 않는다고 약속하지 않습니다."], options: opts("창틀 곰팡이(곳)", "베란다"), photos: askPhotos,
-    faqs: [{ q: "누수 수리도 하나요?", a: "하지 않습니다. 누수가 의심되면 전문업체 점검을 권합니다." }],
   },
   {
     slug: "glass-restoration", name: "유리 연마·복원", status: "보류", published: false,
     lead: "흠집·백화 유리의 연마와 복원은 검토 단계입니다.", scope: ["검토 중"],
     limits: ["현재 접수하지 않습니다."], options: [], photos: askPhotos,
-    faqs: [{ q: "물때 청소는 되나요?", a: "표면 물때는 창문청소에서 상태를 보고 안내합니다." }],
   },
   {
     slug: "mattress-cleaning", name: "매트리스 청소", status: "수요 조사", published: false,
     lead: "매트리스 건식·습식 청소 수요를 확인하고 있습니다.", scope: ["건식", "습식"],
     limits: ["아직 판매하지 않습니다."], options: opts("매트리스"), photos: askPhotos,
-    faqs: [{ q: "지금 예약할 수 있나요?", a: "아니요. 의견만 받고 있습니다." }],
   },
   {
     slug: "sofa-cleaning", name: "패브릭 소파·카페트 청소", status: "수요 조사", published: false,
     lead: "패브릭 소파와 카페트 청소 수요를 확인하고 있습니다.", scope: ["패브릭 소파", "카페트"],
     limits: ["아직 판매하지 않습니다."], options: opts("소파", "카페트"), photos: askPhotos,
-    faqs: [{ q: "지금 예약할 수 있나요?", a: "아니요. 의견만 받고 있습니다." }],
   },
 ]
 

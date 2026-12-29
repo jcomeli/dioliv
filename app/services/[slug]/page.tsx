@@ -7,6 +7,8 @@ import { DioFooter } from "@/components/dio-footer"
 import { DioServiceQuote } from "@/components/dio-service-quote"
 import { KAKAO_CHANNEL, PHONE, NAVER_PLACE } from "@/lib/dio-content"
 import { getService, visibleServices } from "@/lib/services"
+import { details } from "@/lib/service-details"
+import { manwon } from "@/lib/prices"
 import { workLogs, workLogCover, workLogSummary } from "@/lib/work-logs"
 
 export const dynamicParams = false
@@ -30,7 +32,11 @@ export default async function ServicePage({ params }: Props) {
   const s = getService((await params).slug)
   if (!s) notFound()
   const ready = s.status === "판매 가능"
-  const logs = s.logMatch ? workLogs.filter((w) => w.kind === "review" && s.logMatch!.test(w.scope)).slice(0, 3) : []
+  const d = details[s.slug]
+  const picked = d.logSlugs ? d.logSlugs.map((slug) => workLogs.find((w) => w.slug === slug)).filter((w) => w !== undefined) : []
+  const logs = picked.length ? picked : s.logMatch ? workLogs.filter((w) => w.kind === "review" && s.logMatch!.test(w.scope)).slice(0, 3) : []
+  const prices = ready ? s.options.filter((o) => o.price !== undefined) : []
+  const others = visibleServices().filter((o) => o.slug !== s.slug)
 
   return (
     <main className="dio">
@@ -52,6 +58,20 @@ export default async function ServicePage({ params }: Props) {
       <section className="d-pad">
         <div className="d-wrap d-faq">
           <div>
+            <div className="d-eyebrow">About</div>
+            <h2 className="d-h2">어떤 서비스인가요</h2>
+          </div>
+          <div className="d-prose">
+            {d.about.map((p) => <p key={p}>{p}</p>)}
+            <h3>이런 경우 상담하세요</h3>
+            <ul>{d.signs.map((x) => <li key={x}>{x}</li>)}</ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="d-pad">
+        <div className="d-wrap d-faq">
+          <div>
             <div className="d-eyebrow">Scope</div>
             <h2 className="d-h2">작업 범위</h2>
           </div>
@@ -62,6 +82,57 @@ export default async function ServicePage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {d.beforeAfter && (
+        <section className="d-pad">
+          <div className="d-wrap">
+            <div className="d-eyebrow">Before / After</div>
+            <h2 className="d-h2">같은 창의 작업 전과 후</h2>
+            <div className="d-svc-ba">
+              {([["작업 전", d.beforeAfter.before], ["작업 후", d.beforeAfter.after]] as const).map(([label, src]) => (
+                <figure key={label}>
+                  <div><Image src={src} alt={`${d.beforeAfter!.caption} ${label}`} fill sizes="(max-width: 640px) 100vw, 50vw" /></div>
+                  <figcaption>{label}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <p className="d-svc-note">{d.beforeAfter.caption}</p>
+          </div>
+        </section>
+      )}
+
+      {prices.length > 0 && (
+        <section className="d-pad">
+          <div className="d-wrap d-faq">
+            <div>
+              <div className="d-eyebrow">Price</div>
+              <h2 className="d-h2">가격 안내</h2>
+            </div>
+            <div>
+              <dl className="d-svc-price">
+                {prices.map((o) => (
+                  <div key={o.key}><dt>{o.label}{o.unit ? ` (${o.unit})` : ""}</dt><dd>{manwon(o.price!)}부터</dd></div>
+                ))}
+              </dl>
+              <p className="d-svc-note">시작 가격입니다. 창 크기·구조·오염도를 사진으로 확인한 뒤 방문 전에 최종 금액을 안내합니다.</p>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {d.steps.length > 0 && (
+        <section className="d-pad">
+          <div className="d-wrap d-faq">
+            <div>
+              <div className="d-eyebrow">Process</div>
+              <h2 className="d-h2">{ready ? "진행 순서" : "상담 순서"}</h2>
+            </div>
+            <ol className="d-svc-steps">
+              {d.steps.map((x) => <li key={x.t}><b>{x.t}</b><span>{x.d}</span></li>)}
+            </ol>
+          </div>
+        </section>
+      )}
 
       {s.options.length > 0 && (
         <section className="d-pad d-dark" id="estimate">
@@ -78,12 +149,12 @@ export default async function ServicePage({ params }: Props) {
         <section className="d-pad">
           <div className="d-wrap">
             <div className="d-eyebrow">Work Journal</div>
-            <h2 className="d-h2">실제 작업 전후</h2>
+            <h2 className="d-h2">관련 작업 기록</h2>
             <div className="d-logs">
               {logs.map((w) => (
                 <a key={w.slug} href={`/reviews/${w.slug}`} className="d-log">
                   <div className="d-log-img">
-                    <Image src={workLogCover(w)} alt={`${w.title} 작업 전후`} fill sizes="(max-width: 640px) 100vw, 33vw" />
+                    <Image src={workLogCover(w)} alt={w.title} fill sizes="(max-width: 640px) 100vw, 33vw" />
                   </div>
                   <div className="d-log-body">
                     <h3>{w.title}</h3>
@@ -103,12 +174,22 @@ export default async function ServicePage({ params }: Props) {
             <h2 className="d-h2">자주 묻는 질문</h2>
           </div>
           <div>
-            {s.faqs.map((f, i) => (
+            {d.faqs.map((f, i) => (
               <details key={f.q} open={i === 0}>
                 <summary>{f.q}<i /></summary>
                 <p>{f.a}</p>
               </details>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="d-pad">
+        <div className="d-wrap">
+          <h2 className="d-h2">다른 서비스</h2>
+          <div className="d-svc-more">
+            {others.map((o) => <a key={o.slug} href={`/services/${o.slug}`}>{o.name}{o.published ? "" : " · 준비 중"}</a>)}
+            <a href="/services">전체 보기 →</a>
           </div>
         </div>
       </section>
