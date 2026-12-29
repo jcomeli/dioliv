@@ -134,6 +134,28 @@ export default async function ServicePage({ params }: Props) {
         </section>
       )}
 
+      {d.checks && (
+        <section className="d-pad">
+          <div className="d-wrap d-faq">
+            <div>
+              <div className="d-eyebrow">Checklist</div>
+              <h2 className="d-h2">견적 비교할 때 확인하세요</h2>
+            </div>
+            <div>
+              <ol className="d-svc-steps">
+                {d.checks.map((x) => <li key={x.t}><b>{x.t}</b><span>{x.d}</span></li>)}
+              </ol>
+              {d.prepare && (
+                <div className="d-prose">
+                  <h3>방문 전에 준비해 주세요</h3>
+                  <ul>{d.prepare.map((x) => <li key={x}>{x}</li>)}</ul>
+                </div>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
       {s.options.length > 0 && (
         <section className="d-pad d-dark" id="estimate">
           <div className="d-wrap">
