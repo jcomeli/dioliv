@@ -215,7 +215,7 @@ export default async function ServicePage({ params }: Props) {
           <div className="d-wrap">
             <div className="d-eyebrow">Area</div>
             <h2 className="d-h2">{s.name} 방문 지역</h2>
-            <p className="d-lead">{REGIONS.join(", ")} 아파트 문의를 받습니다. 거리와 일정에 따라 가능 여부를 먼저 안내합니다.</p>
+            <p className="d-lead">{s.areaNote ?? `${REGIONS.join(", ")} 아파트 문의를 받습니다. 거리와 일정에 따라 가능 여부를 먼저 안내합니다.`}</p>
             <div className="d-svc-more">
               {[["hwaseong", "화성"], ["suwon", "수원"], ["osan", "오산"], ["yongin", "용인"], ["pyeongtaek", "평택"]].map(([path, city]) => <a key={path} href={`/${path}`}>{city} 작업 후기</a>)}
             </div>
@@ -229,6 +229,7 @@ export default async function ServicePage({ params }: Props) {
           <div className="d-svc-more">
             {others.map((o) => <a key={o.slug} href={`/services/${o.slug}`}>{o.name}{o.status === "판매 가능" || o.status === "견적 상담" ? "" : " · 사전 상담"}</a>)}
             <a href="/services">전체 보기 →</a>
+            {s.priceLink && <><a href="/">홈</a><a href="/#pricing">창문청소 가격 안내</a></>}
           </div>
         </div>
       </section>
