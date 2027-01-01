@@ -49,6 +49,7 @@ export default async function WorkLogPage({ params }: Props) {
   if (!w) notFound()
   const idx = workLogs.indexOf(w)
   const others = workLogs.filter((x) => x.slug !== w.slug && x.kind === "review").slice(0, 3)
+  const isHwaseong = w.kind === "review" && /^(?!.*드론)(?=.*(화성|병점|봉담|반정|향남|산척))/.test(`${w.area} ${w.complex} ${w.title}`)
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -115,6 +116,9 @@ export default async function WorkLogPage({ params }: Props) {
               </div>
               <a href={KAKAO_CHANNEL} target="_blank" rel="noopener noreferrer" className="d-btn d-btn-gold">카톡 사진견적 <span className="d-arr">→</span></a>
             </div>
+            {isHwaseong && (
+              <p className="d-note">화성 아파트 창문청소 안내와 다른 작업 후기는 <a href="/hwaseong" className="d-ul">화성 창문청소</a> 페이지에서 볼 수 있습니다.</p>
+            )}
             <p className="d-src">이 글은 <a href={w.source} target="_blank" rel="noopener noreferrer" className="d-ul">당근 DIO리빙앤디자인 소식</a>에 {fmt(w.date)} 처음 게시되었습니다.</p>
           </div>
         </div>
