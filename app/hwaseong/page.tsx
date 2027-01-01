@@ -26,8 +26,8 @@ const FAQS = [
 ]
 
 export const metadata: Metadata = {
-  title: "화성 창문청소·유리창청소·외창청소 | 병점·봉담·반정 아파트 후기",
-  description: "화성 병점·봉담·반정 등 화성 아파트 창문청소, 유리창청소, 외창청소 작업 후기. 단지명, 작업 범위와 전후 사진을 확인하고 카톡으로 사진견적을 받아보세요.",
+  title: "화성 창문청소·외창청소 | 병점·봉담·반정 아파트 작업 후기",
+  description: "화성 병점·봉담·반정 아파트 창문청소 실제 작업 후기. 단지명과 전후 사진을 확인하고 카톡으로 사진견적 받으세요.",
   alternates: { canonical: "/hwaseong" },
   openGraph: { title: `화성 창문청소 | ${SITE_NAME}`, url: "/hwaseong" },
 }
